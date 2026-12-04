@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 48: Hourly price run: leave out the learned reference lref_ml, which no price uses (about 80% of the data step; same prices), behind a switch – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796372199">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796372199">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">38</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">1 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,292</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 48: Hourly price run: leave out the learned reference lref_ml, which no price uses (about 80% of the data step; same prices), behind a switch</h1>
+<div class="infobox"><div class="ib-t">Proposal 48</div><table>
+<tr><th>Status</th><td><span class="badge b-work">⚒ Being built</span></td></tr>
+<tr><th>Area</th><td>Pricing</td></tr>
+<tr><th>Who decides</th><td>Trial by rule, or the owner</td></tr>
+<tr><th>Proposed</th><td>4 Dec 02:59<br><span class="small muted">by a session with the owner</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>3</td></tr></table></div><p class="lead">Profile of the hourly run (research/pricing_model/profile_1204/PROFILE.md, 12-04, one thread on a copy of the inputs): the data step costs about 860 CPU s, and about 770 of them build the learned reference lref_ml (22 day models fitted, 21.7 million listing-hours predicted).</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><p>Profile of the hourly run (research/pricing_model/profile_1204/PROFILE.md, 12-04, one thread on a copy of the inputs): the data step costs about 860 CPU s, and about 770 of them build the learned reference lref_ml (22 day models fitted, 21.7 million listing-hours predicted). No model in force reads it: the champion c18_top_exposure and the fast model have neither lref_ml nor lp_ml among their inputs. Only the rejected ideas c20 to c22 use it, and the full run (every 6 hours) builds it for them. Leaving it out of the HOURLY build while no model in force or about to be refitted reads it keeps every price the same. The one visible difference: lref_ml in panel.parquet and lref_ml_now.parquet is empty between full runs.</p></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">4 Dec 02:59</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">4 Dec 02:59</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">ref: hourly run profile 2026-12-04: HOURLY_LREF_SKIP (siblings 49 B_DAY_CACHE, 50 CHANCE_REUSE, 51 TRACE_SQL_FILTER)</span></span></li><li><span class="when">4 Dec 02:59</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small">built, tested and replayed in an interactive session (branch claude/pricing-profile, worktree wow-profit-prof); evidence and review going in now, do not claim</span></span></li></ul>
+<div class="pager"><a href="47.html">‹ Proposal 47</a><a href="../proposals.html">All proposals</a><a href="49.html">Proposal 49 ›</a></div>
+</div><footer>Built 4 Dec 03:16 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796372199"></script></body></html>
