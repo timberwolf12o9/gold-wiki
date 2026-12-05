@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 67: Weight the 7-day pool of identical-stat sales by age (2-day half-life) in the estimate, split trial by item – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796465409">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796465409">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">33</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">1 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,756</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 67: Weight the 7-day pool of identical-stat sales by age (2-day half-life) in the estimate, split trial by item</h1>
+<div class="infobox"><div class="ib-t">Proposal 67</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Pricing</td></tr>
+<tr><th>Who decides</th><td>Trial by rule, or the owner</td></tr>
+<tr><th>Proposed</th><td>5 Dec 05:06<br><span class="small muted">by a session with the owner</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Interactive session 2026-12-05, queued at the owner&#x27;s yes in chat (&quot;Yes, do all three&quot;).</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Proposal (estimate review 12-05, recommendation 3): weight the 7-day pool of identical-stat sales by age</h3>
+<p>Interactive session 2026-12-05, queued at the owner&#x27;s yes in chat (&quot;Yes, do all three&quot;). Evidence: research/estimate_review/ (REPORT.md sections 3.5 and 4 item 3, backtest.py, backtest.out; per-sale rows in data/estimate_review/bt_rows.parquet, git-ignored).</p>
+<h4>What is known</h4>
+<ul><li>Flip Finder&#x27;s estimate and the TSM price both come from ah_addon_export.build. Basis 2 is the median of premium sales of identical-stat pieces (slot, gear type, stat bundle, req level within 3) in the last 168 h (EST_WINDOW_H), at least 3 sales (MIN_IDENTICAL_SALES). Every sale in the window counts the same: a sale from 6 days ago weighs as much as one from 6 hours ago.</li><li>Backtest (backtest.py), every premium sale of the last 7 days against the estimate at its posting: an age-weighted median, weight 0.5^(age / 48 h), cuts the typical miss from 22.4% to 21.5% and cuts the overestimate at level 50-60 and on dear pieces by about a third (on sales with a HIST: level 50-60 from 0.94 to 0.96 of the estimate; 5-20g by the formula&#x27;s size from 0.925 to 0.95). No sale loses its estimate: same pool, same window, same minimum of 3.</li><li>Not tried before: the 11-25 half-life work was on the pricing model&#x27;s reference, not this window, and was withdrawn for that reason (research/pricing_model/STUDIES.md 11-25).</li><li>The owner&#x27;s rule stands (&quot;estimates come from the exact item or identical stats first&quot;): only the weights inside the identical-stats pool change, nothing is loosened.</li></ul>
+<h4>The change (risk yes, pricing, a split trial)</h4>
+<ol><li>In ah_addon_export.build, basis 2: a weighted median with weight 0.5^(age_h / 48) instead of the plain median, and the low/high (25th/75th) weighted the same way. Basis 4 (single-stat near-identical) only if the replay shows the same gain there. Pool membership, window and minimum count unchanged.</li><li>Behind a switch read through ah_switches.arm(&quot;POOL_AGE_WEIGHT&quot;, ah_switches.piece_key(item_id), snap), split by item. build() feeds both Flip Finder&#x27;s data file and the TSM price bridge, so the trial half gets the new estimate for buying AND posting.</li><li>Replay first on the buy and posting records: gold effect, and the miss on thin pools (3 to 5 sales).</li><li>Measure: net gold per eligible item. Unsold stock must be valued with ONE estimate frozen at the trial start for both halves (this change moves the estimate itself, so valuing stock at the live estimate would move the ruler with the treatment), and the result shown also at cost / cash, per ChatGPT review issue 3 (research/chatgpt_review/issue_3_stock_value/RESULTS.md, recommendation 3). If that scoring fix is queued first, use it.</li></ol>
+<h4>Effect in gold</h4>
+<p>Not yet measured in gold: the backtest measures the estimate&#x27;s accuracy only. A better estimate at the dear end means fewer buys at prices the piece does not fetch and fewer first listings above what sells. Likely a few gold a day; the replay should put a number on it.</p>
+<h4>What could go wrong</h4>
+<ul><li>A newer-weighted median follows short swings more: one fresh outlier weighs more. The minimum of 3 stays, but the effective sample shrinks; the replay must check the miss on pools of 3 to 5 sales.</li><li>Buying and posting move together on the trial half, so the trial&#x27;s effect mixes the two.</li><li>The pricing trial slots are full (2 of 2): it waits its turn.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">5 Dec 05:06</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="66.html">‹ Proposal 66</a><a href="../proposals.html">All proposals</a><a href="68.html">Proposal 68 ›</a></div>
+</div><footer>Built 5 Dec 05:10 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796465409"></script></body></html>
