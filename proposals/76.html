@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 76: Full price run reuses each model&#x27;s score on an old test day when its inputs are unchanged (fingerprint), fits only the new day and changed models, … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796472859">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796472859">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">42</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">1 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,787</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 76: Full price run reuses each model&#x27;s score on an old test day when its inputs are unchanged (fingerprint), fits only the new day and changed models, …</h1>
+<div class="infobox"><div class="ib-t">Proposal 76</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>How we work</td></tr>
+<tr><th>Who decides</th><td>Trial by rule, or the owner</td></tr>
+<tr><th>Proposed</th><td>5 Dec 06:23<br><span class="small muted">by data-review</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Daily review 2026-12-05.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Full price run: reuse old test day scores whose inputs are unchanged (desk todo 1038)</h3>
+<p>Daily review 2026-12-05. Area process, risk yes (it changes how the scheduled full run scores the models; behind a switch that starts off, independent review, the owner&#x27;s yes).</p>
+<h4>What the data shows (scratch/look_1205_fullrun.py and .out, gentle.log, the review&#x27;s Data health line)</h4>
+<p>The full price run&#x27;s scoring stage (pricing/model.py <code>evaluate</code>) fits every model on every test day each run. Both grow: 7 models x 13 test days on 11-27, 10 x 20 = 200 fits on 12-03 and 12-04, one test day more each day, and c51 is now scored too (11 models). Each fit also trains on more data every day.</p>
+<table><thead><tr><th>Full runs</th><th>Minutes (scoring stage)</th></tr></thead><tbody><tr><td>11-24 to 11-25</td><td>20 to 28 (16 to 23)</td></tr><tr><td>11-28 to 11-30</td><td>41 to 66 (35 to 56)</td></tr><tr><td>12-02</td><td>90 and 91 (79 and 80)</td></tr><tr><td>12-03</td><td>179, 168, 122 (166, 153, 110)</td></tr><tr><td>12-04 01:13</td><td>858 (841: 108 min on the graphics card, given up, then the CPU)</td></tr><tr><td>12-04 17:40</td><td>stopped for the owner after 104 min on the graphics card, not finished</td></tr><tr><td>12-04 23:40</td><td>stopped for the owner after 167.5 min on the graphics card, not finished (SCORING_STOP_ON_RETURN)</td></tr></tbody></table>
+<p>No full run has completed since 12-04 15:31 (14.7 hours at 06:15 today). While a full run holds the run lock the hourly price runs skip: hourly runs completed by day were 23, 24, 23, 16, 21, 19, 20 (11-26 to 12-02), then 14 on 12-03, 5 on 12-04 and 3 on 12-05 to 06:15. On 12-04 prices were not renewed from 00:27 to 15:31 (proposal 60&#x27;s evidence). The scoring pass now takes longer than the owner&#x27;s usual away windows, so each run is thrown away and started again from nothing.</p>
+<h4>The change</h4>
+<p>Store each (model, test day) score with a fingerprint of its exact inputs (training rows, test rows, categories, model settings and code version). A full run reuses a stored score when the fingerprint matches and fits only the new test day and any model or day whose inputs changed. Fallback: anything that does not match is scored as today. Proposal 49 (<code>B_DAY_CACHE</code>, live) already does this for model B&#x27;s per-day fits in the hourly run, so the pattern and its tests exist. Todo 1038 names the precondition: first make an old test day&#x27;s inputs identical run to run (the reference model B per day, variant and pool numbering, sales row order) and prove a refit gives the same scores.</p>
+<h4>How big the effect should be</h4>
+<p>Scoring would drop from about 200 fits to about 11 (one new test day per model) plus any changed model, so a full run should be back near the 20 to 30 minutes of 11-24, inside the owner&#x27;s away windows. The hourly runs would stop losing most of the day to a lock (5 completed on 12-04 against about 20 a day before 12-03). The gold effect is not measured: it is fresher prices and verdicts, not a price rule. Proposal 60 (ready, waits for the owner) frees the lock during scoring and helps the hourly runs, but does not make a full run finish.</p>
+<h4>What could go wrong</h4>
+<ul><li>A fingerprint that misses an input would reuse a stale score and could promote or reject the wrong challenger. Guard: a check run that rescored everything and compared with the stored scores before the switch goes on, and one full rescore a day (or each time the champion changes).</li><li>Fits that are not deterministic (threads, xgboost) give a different score on a refit. That is todo 1038&#x27;s proof step and must pass first.</li><li>Disk: about 200 small rows per run in pm.db.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">5 Dec 06:23</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="75.html">‹ Proposal 75</a><a href="../proposals.html">All proposals</a><a href="77.html">Proposal 77 ›</a></div>
+</div><footer>Built 5 Dec 07:14 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796472859"></script></body></html>
