@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 71: Keep every guildmate&#x27;s sync log (his game&#x27;s save times and price copy times), which his PC trims to its last 200 lines – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796466018">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796466018">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">35</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">1 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,762</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 71: Keep every guildmate&#x27;s sync log (his game&#x27;s save times and price copy times), which his PC trims to its last 200 lines</h1>
+<div class="infobox"><div class="ib-t">Proposal 71</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Data</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>5 Dec 05:10<br><span class="small muted">by a session with the owner</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">From ChatGPT&#x27;s review of 12-04, issue 5 (study: wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/RESULTS.md).</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Keep every guildmate&#x27;s sync log</h3>
+<p>From ChatGPT&#x27;s review of 12-04, issue 5 (study: wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/RESULTS.md). Asked for by the owner in chat 12-05: &quot;queue up your recommendations&quot;.</p>
+<h4>Why</h4>
+<ul><li>Each guildmate&#x27;s sync writes setup-log.txt into his return folder (from-guildmate, from-guildmate/&lt;account&gt;).</li><li>It is the only record we have of when his game saved (each &quot;saved by the game HH:MM&quot; line: WoW writes saved files only at logout, /reload or exit) and when each price file reached his PC (&quot;copied Data.lua (prices from ...)&quot;).</li><li>The log keeps only its last 200 lines, about 4 days: Entourage Bank&#x27;s starts 11-30 11:11, so 11-25 to 11-30 is already lost.</li><li>These lines let the live price test place his listings without his load records (the separate proposal on design constancy): 3,361 of his listings since 11-30.</li><li>A copy as of 12-05 04:41 is kept in wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/evidence_entourage_setup-log_1205.txt (git-ignored).</li></ul>
+<h4>What changes</h4>
+<ul><li>At each pull (ah_share.py), append the lines of every returned setup-log.txt not yet kept to data/guildmate_logs/&lt;member or legacy&gt;.log.</li><li>Never rewrite or shorten the kept file; seed it once from the evidence copy above.</li><li>Record only: it changes no price, purchase, posting, ledger row or game file. So: low risk, live after a review YES.</li></ul>
+<h4>Done when</h4>
+<p>The kept file grows at each pull and holds the 11-30 lines after his own log has dropped them.</p></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">5 Dec 05:10</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="70.html">‹ Proposal 70</a><a href="../proposals.html">All proposals</a><a href="72.html">Proposal 72 ›</a></div>
+</div><footer>Built 5 Dec 05:20 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796466018"></script></body></html>

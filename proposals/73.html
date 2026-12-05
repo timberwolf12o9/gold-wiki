@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 73: Live price test places a guildmate&#x27;s listings by his save times when his load records are missing (design constancy, 12.8% to 63.7% of last week&#x27;s … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796466018">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796466018">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">35</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">1 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,762</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 73: Live price test places a guildmate&#x27;s listings by his save times when his load records are missing (design constancy, 12.8% to 63.7% of last week&#x27;s …</h1>
+<div class="infobox"><div class="ib-t">Proposal 73</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Pricing</td></tr>
+<tr><th>Who decides</th><td>Trial by rule, or the owner</td></tr>
+<tr><th>Proposed</th><td>5 Dec 05:10<br><span class="small muted">by a session with the owner</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>2</td></tr></table></div><p class="lead">From ChatGPT&#x27;s review of 12-04, issue 5 (study: wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/RESULTS.md, scripts coverage.py and validate_constancy.py there).</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Live price test: place a guildmate&#x27;s listings by his save times when his load records are missing</h3>
+<p>From ChatGPT&#x27;s review of 12-04, issue 5 (study: wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/RESULTS.md, scripts coverage.py and validate_constancy.py there). Asked for by the owner in chat 12-05: &quot;queue up your recommendations&quot;.</p>
+<h4>Why</h4>
+<ul><li>The test counts 12.8% of last week&#x27;s suffix green sales.</li><li>Entourage Bank&#x27;s 7,293 finished listings since 11-25 are all left out: his game sends no load records, because he has not rerun Setup (todo 1357).</li><li>His listings carry a signal the readout cannot see. On 3,361 of them placed as below, x1.40 earns a yield of 17.6% of the estimate against 28.2% for control (95%: -19.7 to -1.1 pts), and x1.10 and x1.60 lean the same way.</li><li>The current shares (design 16) still send 10.2% of all pieces out at x1.40 and 8.4% at x1.60.</li></ul>
+<h4>The idea: design constancy</h4>
+<ul><li>WoW writes saved files only at logout, /reload or exit.</li><li>So the session that posted a listing began after his last save before the posting hour, and loaded one of the price files that sat on his disk between that save and the end of the hour.</li><li>His sync log has both: his save times (&quot;saved by the game HH:MM&quot;) and when each price file reached his PC (&quot;copied Data.lua (prices from ...)&quot;, median 25 min after the push, 46 at most).</li><li>If every one of those files carries the same test design, the design is certain, whatever crashes or unseen /reloads came after that save.</li><li>The design changes about once a day.</li></ul>
+<h4>Evidence</h4>
+<ul><li>Checked against the game&#x27;s own load records on the owner&#x27;s listings: constancy agrees on 5,181 and disagrees on 0 (3,352 it cannot tell, and leaves out).</li><li>On Entourage: 3,361 placed (11-30 to 12-03).</li><li>Coverage of last week&#x27;s sales goes from 12.8% to 63.7%.</li><li>The 3,541 listings from before his log starts cannot be placed.</li></ul>
+<h4>What changes</h4>
+<ul><li>pricing/live.py, behind switch GM_PLACE_BY_SAVES (off = exactly as before).</li><li>For a guildmate&#x27;s row that his load records do not place, place it by constancy from his kept sync log (needs the proposal that keeps the logs).</li><li>Save times are minutes: take the save 60 s late. Use the 5 min clock slack as in proposal 7, and require one single design on his disk over [save, end of posting hour + slack].</li><li>Rows marked so the readout can show arms per poster: his listings yield less than the owner&#x27;s overall (28% against 36% for control), so arms should be compared within a poster.</li><li>Needs LIVE_GUILDMATE (proposal 7) on.</li></ul>
+<h4>Risk</h4>
+<ul><li>It changes what the test learns, and so the shares: the fourth review allowed only load records to move them.</li><li>The reviewer must accept constancy as equally certain, and check his clock (proposal 7&#x27;s reviewer found it within seconds) and the log&#x27;s completeness.</li><li>NO TRIAL (like proposal 7): it waits for the owner&#x27;s yes.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">5 Dec 05:10</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">5 Dec 05:11</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">Depends on proposal 71 (the kept sync logs: his own log drops lines after about 4 days) and on proposal 7 (LIVE_GUILDMATE on). Scripts to start from: wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/coverage.py view C (constancy) and wow-profit/research/chatgpt_review/issue_5_guildmate_coverage/validate_constancy.py (the check against load records).</span></span></li></ul>
+<div class="pager"><a href="72.html">‹ Proposal 72</a><a href="../proposals.html">All proposals</a><a href="74.html">Proposal 74 ›</a></div>
+</div><footer>Built 5 Dec 05:20 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796466018"></script></body></html>
