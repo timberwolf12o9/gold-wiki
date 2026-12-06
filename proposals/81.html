@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 81: Daily review gap line: how many of the window&#x27;s sale mails TSM stored a row for, the listing deposits back, and the gold that did not come by … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796559362">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796559362">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">55</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">9 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">3,958</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 81: Daily review gap line: how many of the window&#x27;s sale mails TSM stored a row for, the listing deposits back, and the gold that did not come by …</h1>
+<div class="infobox"><div class="ib-t">Proposal 81</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>6 Dec 06:23<br><span class="small muted">by data-review</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Daily review 2026-12-06.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Daily review gap line: say how much of a gap&#x27;s sale mail TSM did record, and the deposits back</h3>
+<p>Daily review 2026-12-06. Risk low (report only: <code>research/daily_review/review_data.py</code> <code>gap_mail_lines</code> and a <code>tests/test_review_*.py</code> file). Nothing bought, posted, priced or written. Area report.</p>
+<h4>What happened today</h4>
+<p>Gap 3 (12-05 21:44:58 to 12-06 01:56:27): the owner&#x27;s gold rose 592.4g more than TSM recorded (gold 1,248.2g to 1,862.3g, recorded +21.7g). The phone got the gap alert. The rebuild found only 7 sales (9g). Today&#x27;s review line said:</p>
+<p>&gt; Mail taken in the window: 1636 mails (1178 Auction won, 323 Auction successful, 135 Auction expired ...), with 931.6g &gt; of gold in them (Auction successful 931.6g) ...: if the ledger lacks those sales, they are missing rows.</p>
+<p>That line cannot tell the reader whether the ledger lacks those sales, and the answer took four read only scripts (<code>scratch/look_1206_gap3.py</code>, <code>look_1206_gap3_vendor.py</code>, <code>look_1206_gap3_mails.py</code>). Gap 2 (12-02) needed a session script for the same question. The answer today:</p>
+<table><thead><tr><th>What</th><th>Gap 3</th></tr></thead><tbody><tr><td>Sale rows TSM stored with the 01:56 save (the owner&#x27;s characters)</td><td>308 rows, 827.0g</td></tr><tr><td>Sale mails taken in the window, each mail once (take log to its newest request, 01:04:54)</td><td>321 mails, 934.0g</td></tr><tr><td>Sale mails matched to a stored sale row of the same item (mail gold at or above the row&#x27;s gold)</td><td>292</td></tr><tr><td>Mail gold over the stored sale (the listing deposit back, which TSM never records)</td><td>101.6g, median 0.28g a mail</td></tr><tr><td>Sale mails not matched</td><td>29 (75.5g), 27 of them taken at 01:04, most of those in the log twice (two auction end times); 16 stored rows (70.2g) are left for them</td></tr><tr><td>Sale mails with no stored row at all</td><td>at most 2 (Native Vest 0.39g, Jade Bracers 2.34g after 2 failed takes)</td></tr><tr><td>Mails of any other kind (gold from a player)</td><td>0</td></tr><tr><td>Buys TSM stored in the window by row time against Flip Finder&#x27;s own buy records</td><td>723 rows 836.7g against 727 buys 810.2g</td></tr><tr><td>TSM vendor sale rows in the window</td><td>0</td></tr></tbody></table>
+<p>So TSM recorded the sales. About 102g of the 592g is listing deposits coming back with the sale mails, and about 490g did not come by auction mail at all: a trade or the guild bank, as gap 2 (960g) was. No ledger rows are missing, except at most 2 sales (2.7g).</p>
+<p>A second wording fault in the same section: &quot;of the 2,000 requests in the log (from 12-05 19:08, it keeps the last 400)&quot;. The price bridge keeps 2,000 take requests since its MAILLOG_MAX was raised (wow-coach addons/AuctionDB/Bridge.lua line 1298); review_data.py still says 400 (its MAILLOG_MAX = 400, line 665).</p>
+<h4>The change</h4>
+<p>In <code>gap_mail_lines</code>, for each gap whose window the take log covers:</p>
+<ol><li>Match each sale mail taken in the window (each mail once) to a sale row TSM stored for the owner&#x27;s characters with the gap&#x27;s save: same base item name in the subject, mail gold at or above the row&#x27;s gold, row time before the take.</li><li>Say: &quot;TSM stored a sale row for N of the M sale mails (Xg); the mails also held about Dg of listing deposits back, which TSM never records; K sale mails (Yg) have no stored row.&quot; Then: &quot;Left after these: Zg that did not come by auction mail (a trade, the guild bank, or mail taken after the log&#x27;s newest request at HH:MM).&quot;</li><li>Say where the take log ends when it ends before the gap&#x27;s save.</li><li>The &quot;keeps the last N&quot; text reads the bridge&#x27;s real limit (2,000 since the raise) or names only the oldest request&#x27;s time.</li></ol>
+<h4>Effect</h4>
+<p>No gold. Each gap alert gets its answer in the morning review instead of a session script: lost sales (rows to rebuild) or gold from outside the auction house (nothing to do). The deposit share grows with the owner&#x27;s own posting (1,251 of his sales on 12-05 alone, at about 0.3g deposit back each), so a large mail session can show over 100g of &quot;unexplained&quot; gold from deposits alone.</p>
+<h4>What could go wrong</h4>
+<ul><li>Name matching is per base item: two sale mails of the same item at close gold can swap rows. Only counts and sums are reported, so a swap changes nothing.</li><li>A mail taken twice in the log (the 01:04 pairs) must count once: key on subject, auction end time and gold.</li><li>A window the take log does not cover must say so, as the line does today.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">6 Dec 06:23</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="80.html">‹ Proposal 80</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 6 Dec 07:16 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796559362"></script></body></html>
