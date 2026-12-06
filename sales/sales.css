@@ -1,0 +1,42 @@
+/* Gold Wiki, Sales by player page (ah_wiki_sales.py copies this file to sales/sales.css). Wiki tokens from wiki.css. */
+.page:has(#sl-app){max-width:1320px}
+.sl-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:8px 0 14px;flex-wrap:wrap}
+.sl-tabs button{font:inherit;font-size:14.5px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:7px 15px;cursor:pointer;color:var(--text2)}
+.sl-tabs button:hover{color:var(--text)}
+.sl-tabs button.on{border-bottom-color:var(--s1);color:var(--text);font-weight:600}
+.sl-panel[hidden]{display:none}
+/* the sum: sales after the cut - deposits lost = gold the sales brought */
+.sl-sum{display:flex;align-items:stretch;flex-wrap:wrap;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0 6px;overflow:hidden}
+.sl-sum .p{flex:1 1 180px;padding:10px 16px}
+.sl-sum .op{display:flex;align-items:center;font-size:24px;color:var(--text3);padding:0 2px}
+.sl-sum .k{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+.sl-sum .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.sl-sum .d{font-size:12.5px;color:var(--text2);margin-top:2px}
+.sl-sum .p.res{background:#f4f8fd;border-left:1px solid #d7e6f8}
+.sl-sum .p.res .v{color:var(--text)}
+.sl-also{font-size:13px;color:var(--text2);margin:0 0 14px}
+/* by day: a click filters the lists below to that day */
+table.t tr.sl-day{cursor:pointer}
+.sl-panel table.t td:first-child{white-space:nowrap}
+table.t tr.sl-day.on td{background:#eaf3fd}
+/* the lists */
+.sl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sl-bar .sw{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.sl-bar .sw button{font:inherit;font-size:13px;background:#fff;border:0;border-left:1px solid var(--line);padding:5px 12px;cursor:pointer;color:var(--text2)}
+.sl-bar .sw button:first-child{border-left:0}
+.sl-bar .sw button.on{background:#f3f8fe;color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--s1)}
+.sl-bar input[type=search],.sl-bar select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:#fff;color:var(--text)}
+.sl-bar input[type=search]{min-width:230px}
+.sl-bar .dl{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:5px 12px;background:#fff;color:var(--link);cursor:pointer;margin-left:auto}
+.sl-bar .dl:hover{border-color:#84b9f3}
+.sl-count{font-size:13px;color:var(--text2);margin:0 0 6px}
+.sl-count b{color:var(--text)}
+.sl-list .tscroll{max-height:70vh}
+.sl-list table.t th{position:sticky;top:0;z-index:1;cursor:pointer;user-select:none}
+.sl-list table.t tfoot td{position:sticky;bottom:0;font-weight:600;background:#f3f5f7;border-top:1px solid var(--line)}
+.sl-list table.t td{white-space:nowrap}
+.sl-list table.t td.it{white-space:normal;min-width:220px}
+.sl-tag{display:inline-block;font-size:11px;font-weight:600;color:#6b4e00;background:#fff4d6;border:1px solid #f0d58a;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.sl-more{font:inherit;font-size:13px;background:none;border:0;color:var(--link);cursor:pointer;padding:8px 0}
+.sl-load{padding:16px;color:var(--text3)}
+.sl-neg{color:var(--neg)}
