@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 95: Full price run: when the owner&#x27;s return stops its scoring, keep the test days it finished and its own data build, and carry on at the next test … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796701659">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796701659">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">75</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">19 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">3,899</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 95: Full price run: when the owner&#x27;s return stops its scoring, keep the test days it finished and its own data build, and carry on at the next test …</h1>
+<div class="infobox"><div class="ib-t">Proposal 95</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Pricing</td></tr>
+<tr><th>Who decides</th><td>Trial by rule, or the owner</td></tr>
+<tr><th>Proposed</th><td>7 Dec 22:39<br><span class="small muted">by a research session</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">When the owner&#x27;s return stops the scheduled full run during its scoring pass (SCORING_STOP_ON_RETURN), the run throws away everything it scored and the next start begins again with a new data build.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>A stopped full run keeps the test days it finished (research session 2026-12-07 late evening)</h3>
+<h4>What to change</h4>
+<p>When the owner&#x27;s return stops the scheduled full run during its scoring pass (SCORING_STOP_ON_RETURN), the run throws away everything it scored and the next start begins again with a new data build. The scoring pass already works test day by test day (pricing/model.py <code>_evaluate</code>: for each test day, fit the champion and every challenger on the earlier days and score that day). Proposed, behind a switch that starts off:</p>
+<ol><li>At the start of the scoring pass, keep the run&#x27;s own inputs: the data build it scores (panel, variants, the other houses&#x27; rows as loaded) and the list of models with their spec files&#x27; contents.</li><li>After each whole test day, store that day&#x27;s scores (all models) with the run&#x27;s id.</li><li>When a stop ends the pass, the next start that finds a stored, unfinished run with the same pool and the same champion carries on at the next test day, on the kept build, instead of building new data and starting over. If the pool or the champion changed, or the kept run is older than a set age (for example 36 hours), it starts fresh as today.</li><li>Verdicts, notes and the final fit are written only when all test days are done, exactly as today.</li></ol>
+<p>No price, promotion rule or threshold changes. The verdict of a carried on run is based on a data build up to about a day older than today&#x27;s, which is the same kind of data the rule already uses (complete past days).</p>
+<h4>Numbers (scratch/look_1207f_stretches.py, output look_1207f_stretches_1204.out)</h4>
+<p>From data/pm/gentle.log, every scoring pass of the scheduled full run on the graphics card since 2026-12-04 (16 passes, 13 stopped by the owner&#x27;s return, 3 finished). For a finished pass the free time is the last &quot;user away&quot; sample before the owner was next seen (about 295, about 193 and at least 472 minutes).</p>
+<ul><li>Scoring minutes in those stretches: 1,748. Spent in passes that were stopped and thrown away: 790.</li><li>Minutes of scoring the pool needs, from the last finished run (02:21 on 12-07, run_timings.jsonl): about 55 per model for 23 test days, about 364 for the pool of that time (champion, c01, c09, c54, c55, c56), about 254 for tonight&#x27;s pool (champion, c54, c55, c56).</li></ul>
+<table><thead><tr><th>scoring the run needs</th><th>runs finished 12-04 to 12-07 as today (start over)</th><th>if a stop kept its whole test days</th></tr></thead><tbody><tr><td>190 minutes</td><td>3</td><td>5</td></tr><tr><td>254 minutes (tonight&#x27;s pool)</td><td>2</td><td>4</td></tr><tr><td>309 minutes</td><td>1</td><td>4</td></tr><tr><td>364 minutes (the pool until tonight)</td><td>1</td><td>3</td></tr><tr><td>420 minutes</td><td>1</td><td>3</td></tr></tbody></table>
+<p>The simulation keeps only whole test days at each stop (the day in progress is lost) and starts a fresh run only at the next stretch after a finish.</p>
+<h4>Why it matters for gold</h4>
+<p>Every challenger verdict waits for a full run that finishes. Since 12-04 the champion changed once (c52, +0.46%), and c54, c55 and c56 have waited since 12-06 and 12-07 because no run finished. Two to three times as many finished runs means verdicts, refits on the newest days and re-priced pieces two to three times as often, at no cost to the owner&#x27;s play (the stops stay as they are).</p>
+<h4>What could go wrong</h4>
+<ul><li>The kept build is about 1 GB for the panel plus the other houses&#x27; rows. The hourly run rewrites panel.parquet every hour, so the kept build must be its own copy, removed when the run finishes or is given up.</li><li>A run carried on over two days scores the newest test day as it looked at its start (labels of the last hours not yet settled). The same happens today inside one run. The test day list is fixed at the start, so no day is scored twice.</li><li>A carried on run must not mix fits from two code versions: store the code version (git commit of pricing/) with the run and start fresh when it changed.</li><li>Thin record: four days, three long stretches.</li></ul>
+<p>Related: proposal 76 (reuse scores of OLD test days across runs, rejected 2026-12-06 because old days&#x27; inputs change between builds) and proposal 80 (its first step). This proposal avoids that problem: it never compares two builds, it continues one.</p></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">7 Dec 22:39</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="94.html">‹ Proposal 94</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 7 Dec 22:47 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796701659"></script></body></html>
