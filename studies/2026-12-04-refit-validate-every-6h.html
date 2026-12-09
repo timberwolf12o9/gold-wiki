@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Proposal (pricing, risk yes): the price formula refit runs its time split check at most every 6 hours – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796801375">
+<title>Proposal (pricing, risk yes): the price formula refit runs its time split check at most every 6 hours – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796804984">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
-</head><body data-root="../" data-built="1796801375">
+</head><body data-root="../" data-built="1796804984">
 <header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
 <a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
@@ -23,6 +23,6 @@
 <ul><li>Time: about 334 s less in 5 of every 6 hourly refits today (the push median from about 11.7 to about 6 minutes), more as the data grows.</li><li>Gold: none directly. The fair prices still refit every hour. Indirectly, Flip Finder&#x27;s buy import and the ledger import wait about 5 minutes less each hour, and the push stays clear of the 20 minute lock.</li></ul>
 <h4>What could go wrong</h4>
 <ul><li>The spread is up to 6 hours old. The market moves slowly against that (suffix gear 50 to 60 fell 11.4% in a week, about 0.4% in 6 hours), but the builder must replay it: validate on the data cut at 6 consecutive hourly points and count the pieces whose low or high would differ from the hourly version, and by how much.</li><li>A saved validation from an older code version must not be reused: key it by the code version or rebuild it after a change.</li><li>If the 6 hourly check fails, the next run must try again, not wait 6 hours with an old spread.</li><li>Prices change only where low..high differs: so it is a pricing change and needs the owner&#x27;s yes (NO TRIAL is likely right, as for proposal 40, if the replay shows near identical spreads).</li></ul></div>
-</div><footer>Built 9 Dec 02:29 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+</div><footer>Built 9 Dec 03:29 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
 players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
-<script src="../wiki.js?1796801375"></script></body></html>
+<script src="../wiki.js?1796804984"></script></body></html>
