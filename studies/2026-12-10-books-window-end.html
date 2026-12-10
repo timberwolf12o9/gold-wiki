@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Books readout: stop an ended trial&#x27;s window at its switch off (daily review 2026-12-10) – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796928022">
+<title>Books readout: stop an ended trial&#x27;s window at its switch off (daily review 2026-12-10) – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796929397">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
-</head><body data-root="../" data-built="1796928022">
+</head><body data-root="../" data-built="1796929397">
 <header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
 <a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
 <div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
-<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">89</span></a><a href="../proposals.html">Proposals and tests<span class="n hot">26 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">4,338</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html" class=on>Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../studies.html">Studies</a></div><h1>Books readout: stop an ended trial&#x27;s window at its switch off (daily review 2026-12-10)</h1><p class="sub">Study of 10 Dec 2026</p>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">89</span></a><a href="../proposals.html">Proposals and tests<span class="n hot">26 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">4,121</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html" class=on>Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../studies.html">Studies</a></div><h1>Books readout: stop an ended trial&#x27;s window at its switch off (daily review 2026-12-10)</h1><p class="sub">Study of 10 Dec 2026</p>
 <div class="md"><h3>Books readout: stop an ended trial&#x27;s window at its switch off (daily review 2026-12-10)</h3>
 <p>Proposal: research, risk low. Changes only <code>research/chatgpt_review/issue_2_unified_accounting/scripts/shadow_trials.py</code> (and a test if the round adds one under <code>tests/test_review_*.py</code>). It is information for the owner only: it never keeps, switches off or rolls back a trial.</p>
 <h4>What is wrong</h4>
@@ -23,6 +23,6 @@
 <p>None: it is a readout. It keeps the &quot;two sets of books&quot; check honest for the three days after a trial ends, which is when the owner reads why it was switched off.</p>
 <h4>What could go wrong</h4>
 <ul><li>A kept trial: after the keep, every piece gets the change and there is no control half any more, so stopping at the keep is also right.</li><li>A retrial (proposals.py retrial) starts a new window: take the end only after the newest trial start, as ended_trial_lines does.</li></ul></div>
-</div><footer>Built 10 Dec 13:40 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+</div><footer>Built 10 Dec 14:03 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
 players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
-<script src="../wiki.js?1796928022"></script></body></html>
+<script src="../wiki.js?1796929397"></script></body></html>
