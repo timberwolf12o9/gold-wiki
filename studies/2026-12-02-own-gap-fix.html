@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Proposal (research backlog): the pricing side leaves out own listings that ended inside a recorded ledger gap (pricing/own.py) – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796924296">
+<title>Proposal (research backlog): the pricing side leaves out own listings that ended inside a recorded ledger gap (pricing/own.py) – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796928022">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
-</head><body data-root="../" data-built="1796924296">
+</head><body data-root="../" data-built="1796928022">
 <header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
 <a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
 <div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
-<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">89</span></a><a href="../proposals.html">Proposals and tests<span class="n hot">26 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">4,365</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html" class=on>Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../studies.html">Studies</a></div><h1>Proposal (research backlog): the pricing side leaves out own listings that ended inside a recorded ledger gap (pricing/own.py)</h1><p class="sub">Study of 2 Dec 2026</p>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">89</span></a><a href="../proposals.html">Proposals and tests<span class="n hot">26 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">4,338</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html" class=on>Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../studies.html">Studies</a></div><h1>Proposal (research backlog): the pricing side leaves out own listings that ended inside a recorded ledger gap (pricing/own.py)</h1><p class="sub">Study of 2 Dec 2026</p>
 <div class="md"><h3>Proposal (research backlog): the pricing side leaves out own listings that ended inside a recorded ledger gap (pricing/own.py)</h3>
 <p>Backlog line: <code>research/pricing_model/IDEAS.md</code>, &quot;FOR THE REVIEW of the gap fix in pricing/own.py (proposal (1) of 2026-11-26 early morning)&quot;. Not built yet: neither pricing/own.py nor pricing/live.py reads <code>my_gaps</code> (checked 2026-12-02).</p>
 <h4>What to change</h4>
@@ -22,6 +22,6 @@
 <ul><li>Leaving out a gap&#x27;s listings that really expired (the rebuild found 25 expiries in gap 1): small, both ways.</li><li>A gap recorded wrongly would hide good rows. Only gaps in my_gaps with a rebuild count are used.</li></ul>
 <h4>Risk</h4>
 <p>Yes: own.py feeds the price run&#x27;s level correction and the live test&#x27;s shares.</p></div>
-</div><footer>Built 10 Dec 12:38 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+</div><footer>Built 10 Dec 13:40 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
 players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
-<script src="../wiki.js?1796924296"></script></body></html>
+<script src="../wiki.js?1796928022"></script></body></html>
