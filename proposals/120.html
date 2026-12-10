@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 120: Morning review 3b &#x27;your part only&#x27;: give each mail split its load time and count every item bought after the 100 / 0 / 0 split (12-09 21:15), not … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796902696">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796902696">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">86</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">26 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">4,406</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 120: Morning review 3b &#x27;your part only&#x27;: give each mail split its load time and count every item bought after the 100 / 0 / 0 split (12-09 21:15), not …</h1>
+<div class="infobox"><div class="ib-t">Proposal 120</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>10 Dec 06:23<br><span class="small muted">by data-review</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Proposal: report, risk low.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Morning review 3b &quot;your part only&quot;: count every item bought after the 100 / 0 / 0 mail split (daily review 2026-12-10)</h3>
+<p>Proposal: report, risk low. Changes only <code>research/daily_review/review_data.py</code> and its tests. Nothing that buys, posts, prices, the game, the ledger or alerts.</p>
+<h4>What the review says today</h4>
+<p><code>out/2026-12-10.md</code>, section 3b, under &quot;Your part only (proposal 116)&quot;:</p>
+<p>&gt; The mail split saved in game (100 / 0 / 0) is new: add it with its load time to SPLIT_SHARES_SEEN in review_data.py, &gt; or these rows may count a guildmate&#x27;s pieces as yours.</p>
+<p>The review itself asks for this change. The owner typed <code>/flipprice split 100 0 0</code> on 12-09, and the price bridge loaded it at 21:15:39 (read back by round 04:31 from the saved AuctionDB.lua of 01:59: rule shares:100,0,0, 48,161 / 0 / 0 entries). FlipMail keeps every flip green since 21:16 (<code>/flipmail greens keep</code>, 15 runs to 01:45 mailed 0 items, the last mail to Paul Magic 12-09 21:09:06). So every suffix green bought after 21:16 stays with the owner.</p>
+<h4>Why adding (100, 0, 0) alone is not enough</h4>
+<p><code>own_buckets()</code> keeps the item endings (base item id % 100) that are on the owner&#x27;s side under EVERY split in <code>SPLIT_SHARES_SEEN</code> since 12-05 14:10. Under 100 / 0 / 0 every ending is his, so adding it to the tuple changes nothing in the intersection: the rows would still follow only the 34 of 100 endings. It would only silence the note.</p>
+<p>What the split now allows is more: from 12-09 21:16 every item is the owner&#x27;s, so his part of a buy day after that time is the whole buy day, not a third of it.</p>
+<h4>The numbers (<code>scratch/look_1210_split100.py</code>, output <code>.txt</code> beside it; ledger to 12-10 01:45)</h4>
+<p>Suffix green purchases in the ledger, all items against the 34 endings the rows keep today:</p>
+<table><thead><tr><th>Bought</th><th>All items</th><th>In today&#x27;s 34 endings</th><th>Share the rows follow</th></tr></thead><tbody><tr><td>12-08 21:16 to 12-09 21:16</td><td>566 pieces, 673.1g</td><td>207 pieces, 247.8g</td><td>37%</td></tr><tr><td>after 12-09 21:16</td><td>614 pieces, 638.1g</td><td>208 pieces, 183.9g</td><td>34% (29% of the gold)</td></tr></tbody></table>
+<p>By level, after 12-09 21:16: 1-19 247 against 89, 20-39 143 against 49, 40-49 95 against 32, 50-60 129 against 38 (382.2g against 103.2g). So for buy days from 12-10 the &quot;your part&quot; rows would follow about 3 times the pieces and 3.5 times the gold, and the 50 to 60 cell (the band that takes 62% of the buying gold) would go from about 38 pieces a day to about 129.</p>
+<h4>What to change (the helper round designs it)</h4>
+<ol><li>Give each split its time: a list of (shares, from) with the times the price bridge loaded them (34/33/33 from 12-06 15:00:08, 50/50/0 from 12-07 22:38:05, 100/0/0 from 12-09 21:15:39), as the CHANGELOG records them, instead of a bare tuple. FlipMail&#x27;s greens keep (12-09 21:16) can be its own entry: from then no green is mailed by FlipMail at all.</li><li>A piece counts as the owner&#x27;s part when its ending was on his side under every split in force from its purchase on (a piece bought under 50 / 50 / 0 and still in his bags at 21:16 may have stayed, but cannot be told apart, so leave it out as today).</li><li>A buy day bought wholly after the 100 / 0 / 0 load: every item counts; the row label says so. A buy day that spans the change (12-09) keeps today&#x27;s 34 endings for its part before 21:16.</li><li>The note asks for a new entry only for a split the list does not have yet, and names its load time.</li><li>Tests with a made up split history (a piece before, across and after a change).</li></ol>
+<h4>Effect in gold</h4>
+<p>None directly: it is a report. It makes the only rows that are not frozen by Paul Magic&#x27;s mail cut-off (12-08 20:38) three times larger from buy day 12-10 on, so the week comparison of the Profit 1g buys (desk todo 1574, from about 12-11) and proposal 113&#x27;s rerun (todo 1806) read on about 600 pieces a day instead of about 200.</p>
+<h4>What could go wrong</h4>
+<ul><li>TSM&#x27;s own mail button or a hand mail can still send a piece to Paul Magic (round 04:31 named this as not checked). Those few pieces would count as the owner&#x27;s unsold. The note under the rows already says so for today&#x27;s endings.</li><li>If the owner changes the split again, the list must get the new entry, as today. The note keeps asking for it.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">10 Dec 06:23</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="119.html">‹ Proposal 119</a><a href="../proposals.html">All proposals</a><a href="121.html">Proposal 121 ›</a></div>
+</div><footer>Built 10 Dec 06:38 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796902696"></script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 121: Books readout (shadow_trials.py): stop an ended trial&#x27;s window at its switch off, so it reads the same days as the measure that decided (P67: -18% … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1796902696">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1796902696">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">86</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">26 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">4,406</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 121: Books readout (shadow_trials.py): stop an ended trial&#x27;s window at its switch off, so it reads the same days as the measure that decided (P67: -18% …</h1>
+<div class="infobox"><div class="ib-t">Proposal 121</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Research</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>10 Dec 06:23<br><span class="small muted">by data-review</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Proposal: research, risk low.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Books readout: stop an ended trial&#x27;s window at its switch off (daily review 2026-12-10)</h3>
+<p>Proposal: research, risk low. Changes only <code>research/chatgpt_review/issue_2_unified_accounting/scripts/shadow_trials.py</code> (and a test if the round adds one under <code>tests/test_review_*.py</code>). It is information for the owner only: it never keeps, switches off or rolls back a trial.</p>
+<h4>What is wrong</h4>
+<p>DATA_REVIEW.md asks the morning review to write, under every trial running or kept or switched off in the last 3 days, the books readout beside the trial&#x27;s own measure. <code>shadow_trials.py</code> ends every trial&#x27;s window at <code>min(now, newest ledger row + 1)</code>. It does not know when a trial ended. So for a trial that was switched off, the window keeps growing after the switch off, every morning, and both readings (the measure as it runs and the one set of books) take in days when both halves were priced the same. That pulls the gain toward 0 and p_better toward 50%, away from the reading that decided.</p>
+<p>Today: P5 (LEVEL50_CAP090_TRIAL) was switched off 12-09 15:36:31 and P67 (POOL_AGE_WEIGHT) 12-09 21:51:30 (proposals.db events), but the readout ran both windows to 12-10 00:45.</p>
+<h4>The numbers (<code>scratch/look_1210_books_end.py</code>, output <code>.txt</code> beside it; same ledger, same code, only the window end)</h4>
+<table><thead><tr><th>Trial</th><th>Window</th><th>Measure: trial / control, gain, p_better</th><th>One set of books: trial / control, gain, p_better</th></tr></thead><tbody><tr><td>P5 as it runs</td><td>12-03 18:35 to 12-10 00:45 (6.26 days)</td><td>0.4230 / 0.6509, -35.0%, 0.042</td><td>0.4186 / 0.6517, -35.8%, 0.037</td></tr><tr><td>P5 stopped at the switch off</td><td>to 12-09 15:36 (5.88 days)</td><td>0.4068 / 0.6389, -36.3%, 0.035</td><td>0.4022 / 0.6397, -37.1%, 0.028</td></tr><tr><td>P67 as it runs</td><td>12-06 17:31 to 12-10 00:45 (3.30 days)</td><td>0.2765 / 0.3117, -11.3%, 0.252</td><td>0.2762 / 0.3106, -11.1%, 0.255</td></tr><tr><td>P67 stopped at the switch off</td><td>to 12-09 21:51 (3.18 days)</td><td>0.2326 / 0.2839, -18.1%, 0.140</td><td>0.2328 / 0.2830, -17.7%, 0.144</td></tr></tbody></table>
+<p>Only 2.9 hours past P67&#x27;s end already moved its gain from -18% to -11% and p_better from 0.14 to 0.25. The review reports an ended trial for 3 days: by 12-12 06:15 P67&#x27;s window would be about 5.5 days, of which about 2.4 after the switch off (over 40%), and P5&#x27;s about 8.5 days with 2.6 after it.</p>
+<p>For reference, the trial&#x27;s own last reading at the switch off (proposals.db): P5 0.4148 / 0.6375 (4% likely better), P67 0.2201 / 0.2604. The window stopped at the switch off on today&#x27;s ledger comes closer to those than the window as it runs (the rest is sale mail that came in later for the trial days, which both readings should keep).</p>
+<h4>What to change (the helper round designs it)</h4>
+<ol><li>For each trial in TRIALS, read its end from proposals.db (read only): the newest <code>rolled_back</code>, <code>kept</code>, <code>declined</code> or <code>withdrawn</code> event after its trial start (the same rule as review_data.ended_trial_lines). A trial still running has none.</li><li>End the window at <code>min(now, newest ledger row + 1, end)</code>. Rows that came in later for days before the end still count.</li><li>Print the end in the output (<code>&quot;ended&quot;: &quot;12-09 15:36 rolled_back&quot;</code>) so the review can say which window it read.</li><li>Optional: drop a trial from the output once its end is over 3 days old (the review no longer reports it).</li></ol>
+<h4>Effect in gold</h4>
+<p>None: it is a readout. It keeps the &quot;two sets of books&quot; check honest for the three days after a trial ends, which is when the owner reads why it was switched off.</p>
+<h4>What could go wrong</h4>
+<ul><li>A kept trial: after the keep, every piece gets the change and there is no control half any more, so stopping at the keep is also right.</li><li>A retrial (proposals.py retrial) starts a new window: take the end only after the newest trial start, as ended_trial_lines does.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">10 Dec 06:23</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="120.html">‹ Proposal 120</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 10 Dec 06:38 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1796902696"></script></body></html>
