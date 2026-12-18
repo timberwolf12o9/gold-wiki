@@ -1,0 +1,697 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposals and tests – Gold Wiki</title><link rel="stylesheet" href="wiki.css?1797583278">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="" data-built="1797583278">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="index.html">Main page</a><a href="guide.html">How it works</a><a href="journey.html">The journey</a><a href="glossary.html">Glossary</a><h4>Right now</h4><a href="issues.html">Status and issues<span class="n hot">65</span></a><a href="proposals.html" class=on>Proposals and tests<span class="n hot">16 waiting</span></a><h4>The numbers</h4><a href="bought.html">What happened to purchases</a><a href="performance.html">Performance</a><a href="sales.html">Sales by player</a><a href="networth.html">Net worth and gold</a><a href="stock.html">Stock<span class="n">3,132</span></a><a href="other.html">Other trades</a><h4>History</h4><a href="changes.html">Change log</a><a href="days.html">Day by day</a><a href="studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="index.html">Main page</a></div><h1>Proposals and tests</h1><p class="sub">170 proposals: 120 switched on, 0 on trial, 16 waiting, 27 turned down</p>
+<p>Every change to buying, pricing, posting, the trade ledger or the reports starts as a proposal with the
+numbers behind it. Each page shows <b>charts of the math behind the decision</b>, the full reasoning, the independent
+review and every step. How a proposal moves from idea to decision: <a href="guide.html#changes">How changes are made safely</a>.</p>
+<div class="filter" data-chips="pc"><button class="chip on" data-cat="all">All<span class="c">170</span></button><button class="chip" data-cat="ready">Waiting for the owner&#x27;s decision<span class="c">16</span></button><button class="chip" data-cat="approved">Approved, being set up<span class="c">2</span></button><button class="chip" data-cat="queued">Queued<span class="c">1</span></button><button class="chip" data-cat="live">Switched on<span class="c">120</span></button><button class="chip" data-cat="rolled_back">Trial ended: switched off<span class="c">4</span></button><button class="chip" data-cat="declined">Declined by the owner<span class="c">6</span></button><button class="chip" data-cat="rejected">Rejected after testing<span class="c">17</span></button><button class="chip" data-cat="withdrawn">Withdrawn<span class="c">4</span></button></div><div class="cards" id="pc"><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#169</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/169.html">Price bridge 0.4.24: find the realm by the character&#x27;s name when the game gives no realm text, so TSM&#x27;s failed listings are read at load again …</a></div>
+<div class="bd">The price addon read none of your saved failed listings at login, because the game gives no realm name and TSM has two realms, so pieces with 2 or more failed days went up about 15% too dear or missed the vendor stop. Version …</div>
+<div class="ft">Proposed 18 Dec 02:52 · last step 18 Dec 03:10</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#168</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/168.html">Flip Finder epic watch: record which buying rule held each gap back (record only), then let epic lookups through where they cannot delay a buy</a></div>
+<div class="bd">Flip Finder&#x27;s epic watch looks up epics only in the short gap between two scan passes, and only while nothing of your buying waits. In your 12-16 session it got 9 lookups in 534 passes: 503 gaps were held back by the buying. In …</div>
+<div class="ft">Proposed 17 Dec 14:51 · last step 17 Dec 15:11</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#167</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/167.html">Ledger: leave out TSM buy rows that repeat one Flip Finder purchase up to 30 minutes later (same seller, item, suffix, price), not only within 10 …</a></div>
+<div class="bd">On 12-07 evening and on some earlier days TradeSkillMaster wrote one won auction two or three times, up to 27 minutes apart, so 324 purchases (492g) that never happened sit in the ledger and 65 item + suffix look held although …</div>
+<div class="ft">Proposed 17 Dec 06:27 · last step 17 Dec 09:27</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#165</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/165.html">Proposal 41 fix before its trial: keep recent sales (r3) pieces out of 41&#x27;s stop table, so the price addon does not post them two steps lower …</a></div>
+<div class="bd">Proposal 41 would stop relisting pieces whose sale chance is under break-even, but with today&#x27;s relist rules it would also post 300 recently sold pieces two price steps lower instead of at their recent sale price. This fix …</div>
+<div class="ft">Proposed 16 Dec 15:39 · last step 16 Dec 16:00</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#157</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/157.html">tsm_fix_repeat_takes.py changes the installed TSM only with an explicit --apply; --help, no argument or an unknown flag print the usage and change …</a></div>
+<div class="bd">The script that puts our one record per mail fix back into TSM treated every command except a check as &#x27;apply&#x27;, so asking it for help on 12-15 wrote into the game. With the new switch on, only an explicit apply writes, and help …</div>
+<div class="ft">Proposed 15 Dec 06:23 · last step 15 Dec 09:10</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#155</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/155.html">Gold Wiki Stock page: keep each item + suffix&#x27;s last 5 sales and 5 day sales in a small file updated from the newly ended auctions, instead of …</a></div>
+<div class="bd">The Gold Wiki step of the hourly push grew from a middle time of 9.7 seconds on 12-04 to 30.5 on 12-14. Its largest part is one look at all 18 million auction rows each hour, for each item&#x27;s last 5 sales and its sales of the …</div>
+<div class="ft">Proposed 15 Dec 02:54 · last step 15 Dec 03:18</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#154</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/154.html">Performance page: leave out the high-value trial&#x27;s purchases by looking them up instead of comparing every purchase with every one (same page, …</a></div>
+<div class="bd">The Performance page took 0.4 seconds of the hourly push on 11-21 and 12.4 seconds on 12-13. More than half of its computing time now goes into comparing each of 22,943 purchases with each of 905 high-value purchases, twice. …</div>
+<div class="ft">Proposed 14 Dec 14:51 · last step 14 Dec 15:02</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#153</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/153.html">Full price run with no new model to judge: score only the newest 2 test days and keep the older days&#x27; scores of the last whole scoring (about 85 …</a></div>
+<div class="bd">The full price run scores the pricing model on every past day to judge new ideas, also when no idea waits. With the change such a run scores only the newest 2 days and keeps the older days&#x27; scores, so you get fresher prices …</div>
+<div class="ft">Proposed 14 Dec 06:22 · last step 14 Dec 09:25</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#147</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/147.html">Full price run that carries on after a stop uses the other auction houses&#x27; data it already has instead of rebuilding it first (about 21 minutes …</a></div>
+<div class="bd">A full price run that carries on after you came back to the PC first rebuilds the data of three other auction houses, about 21 minutes, although it was already scored on the copy it had. The change uses that copy again while it …</div>
+<div class="ft">Proposed 13 Dec 02:50 · last step 13 Dec 03:05</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#129</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/129.html">Proposal 41&#x27;s start check reads only the guildmate folders ah_share counts: an old setup folder its guildmate left for his own member folder no …</a></div>
+<div class="bd">Entourage Bank set himself up again on 12-10 and his new folder passes both checks, but his old folder, which nothing else reads any more, kept the relist stop trial you approved from ever starting. With this change switched …</div>
+<div class="ft">Proposed 10 Dec 22:45 · last step 10 Dec 23:09</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#84</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/84.html">Proposal 83 option 2: a guildmate&#x27;s rows placed only thanks to a character switch gap are counted in the live price test readout but kept out of …</a></div>
+<div class="bd">Option 2 of proposal 83, built so the owner can choose it at once: Paul Magic&#x27;s listings that the live price test can place only thanks to a character switch gap are still counted on the test&#x27;s tables, but they do not move the …</div>
+<div class="ft">Proposed 6 Dec 21:18 · last step 6 Dec 21:42</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#83</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/83.html">Live price test: a guildmate&#x27;s character switch (a gap of up to 5 minutes between two recorded sessions that loaded the same price file) no longer …</a></div>
+<div class="bd">Paul Magic switches between his two characters while he posts, which leaves 1.5 to 3 minutes between two recorded game sessions, and the live price test only accepted gaps of a minute, so it placed none of his 1,160 listings. …</div>
+<div class="ft">Proposed 6 Dec 20:50 · last step 6 Dec 21:42</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#73</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/73.html">Live price test places a guildmate&#x27;s listings by his save times when his load records are missing (design constancy, 12.8% to 63.7% of last week&#x27;s …</a></div>
+<div class="bd">The live price test ignores every listing Entourage Bank posts, because his game sends no record of which price file it loaded. His sync log shows when his game saved and when each price file reached him (an hour behind our …</div>
+<div class="ft">Proposed 5 Dec 05:10 · last step 12 Dec 22:24</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#72</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/72.html">Live price test readout and Pricing model page: a coverage line (share of the last 7 days&#x27; suffix green sales the test counts, 12.8% today)</a></div>
+<div class="bd">The live price test page would say how much of the market the test really sees. Today it counts 348 of the last 7 days&#x27; 4,312 suffix green sales (8.1%), and 4.1% of the last day&#x27;s: the guildmates&#x27; listings are not placed yet …</div>
+<div class="ft">Proposed 5 Dec 05:10 · last step 6 Dec 04:21</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#68</span>
+<span>Data</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/68.html">Write down one definition of a premium sale (estimate vs pricing model data set) and fix ah_tsm_export.py&#x27;s stale docstring and &#x27;?&#x27; basis label</a></div>
+<div class="bd">Two parts of the system call a sale &#x27;premium&#x27; by different rules: the estimate compares it with the cheapest copy of the item, the pricing model with the vendor price. Over the last 7 days they disagreed on 19.8% of sales and …</div>
+<div class="ft">Proposed 5 Dec 05:06 · last step 5 Dec 15:41</div></div><div class="card" data-cat="ready"><div class="h"><span class="badge b-wait">● Waiting for the owner&#x27;s decision</span><span>#66</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/66.html">Own listing score also reads the guildmate&#x27;s listings, each traced with his own TSM file (about doubles its rows, all new), behind a switch that …</a></div>
+<div class="bd">The price model&#x27;s own listing score, the one check of a model on listings whose outcome is known, would also read the guildmates&#x27; listings, each traced with his own game file. Since the owner stopped posting it has judged …</div>
+<div class="ft">Proposed 5 Dec 05:01 · last step 6 Dec 04:04</div></div><div class="card" data-cat="approved"><div class="h"><span class="badge b-work">→ Approved, being set up</span><span>#41</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/41.html">Do not post a listing whose sale chance is under break-even; vendor the piece (the pricing model&#x27;s own sale chance; log only first, then a trial …</a></div>
+<div class="bd">A relist loses against selling the piece to a vendor when the model&#x27;s own sale chance is under the break-even, so the change stops such pieces from their 2nd to 4th listing and vendors them, on half of the items. Replayed on …</div>
+<div class="ft">Proposed 3 Dec 23:28 · last step 4 Dec 19:49</div></div><div class="card" data-cat="approved"><div class="h"><span class="badge b-work">→ Approved, being set up</span><span>#38</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/38.html">Proposal 22 refined: stop a piece at its 4th listing only while its item shows 0 recent sales (or pause it until sales return)</a></div>
+<div class="bd">Today a piece stops being posted after 4 failed days whether or not its item still sells. This change stops a piece one listing sooner when no sales stand behind its estimate, and keeps relisting it up to the 10th listing when …</div>
+<div class="ft">Proposed 3 Dec 21:19 · last step 4 Dec 19:51</div></div><div class="card" data-cat="queued"><div class="h"><span class="badge b-work">… Queued</span><span>#170</span>
+<span>Game addons</span></div>
+<div class="ti"><a href="proposals/170.html">Price bridge: a guildmate&#x27;s sale of a piece also restarts your own count of failed days, so a piece a guildmate has sold since your last failure …</a></div>
+<div class="bd">The price bridge takes the higher of two counts of failed days: the price file&#x27;s (xfail), which restarts at anybody&#x27;s sale, and your own from TSM, which restarts only at YOUR sale (as written since 0.4.16).</div>
+<div class="ft">Proposed 18 Dec 03:10 · last step 18 Dec 03:21</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#164</span>
+<span>Research</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/164.html">Replay proposals 38 and 41 again under the relist rules now on (recent sales relist, step-down) before either trial starts: 53% of the pieces 41 …</a></div>
+<div class="bd">Proposals 38 and 41 were replayed again as the price addon now builds two relist rules: relists step down in price, and pieces that sold in the last 3 days relist at their recent price until that price steps under a bar. On the …</div>
+<div class="ft">Proposed 16 Dec 06:23 · last step 16 Dec 15:38</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#163</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/163.html">Morning review: the snapshot gap line reads the 7 other houses&#x27; snapshots and says whether Blizzard published nothing for any house or ours alone …</a></div>
+<div class="bd">The morning review&#x27;s line on missed price snapshots now looks at the 7 other auction houses for the same hours, so it says whether Blizzard published nothing for anyone or only ours was missed. Over the 14 days to 12-16 it …</div>
+<div class="ft">Proposed 16 Dec 06:23 · last step 16 Dec 09:59</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#162</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/162.html">Morning review: a block for the two relist price rules on since 12-15 and 12-16 (relist at recent sales, step-down): per poster from his first …</a></div>
+<div class="bd">The morning review now has a block for the two relist price rules you switched on for every piece on 12-15 and 12-16 with no trial: relist at recent sales and the step-down. Each morning it shows, per poster from his first load …</div>
+<div class="ft">Proposed 16 Dec 06:23 · last step 16 Dec 09:26</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#160</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/160.html">Morning review: an Extra copies line (proposal 159): is the table in the price file and loaded in the game, and the extra copies bought with their …</a></div>
+<div class="bd">The morning review now has an Extra copies block for proposal 159, which went live for every item with no trial on 12-15. Each morning it says whether the price file still carries the extra copies list, whether the game has …</div>
+<div class="ft">Proposed 15 Dec 20:48 · last step 15 Dec 21:09</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#159</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/159.html">Extra copies of fast sellers: Flip Finder allows up to 3 copies of an item + suffix when it sold 3+ times in 24 h, or 1+ times at an estimate 4x …</a></div>
+<div class="bd">Flip Finder may now hold up to 3 copies of a piece that sells fast (sold 3 or more times in a day, or at least once at 4 times the price), with at most 200g of extra copies a day, and FlipPost lists those copies at the normal …</div>
+<div class="ft">Proposed 15 Dec 18:18 · last step 15 Dec 19:21</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#158</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/158.html">Morning review: a helper&#x27;s own TSM records over the 3 days before his file was saved (sold at the AH, to a vendor, expired, cancelled, postage by …</a></div>
+<div class="bd">The morning review now says what a guildmate&#x27;s own TSM file recorded in the 3 days before it was saved: sales at the auction house and to a vendor, expiries, cancels and postage. On 12-15 Paul Magic&#x27;s pieces on his characters …</div>
+<div class="ft">Proposed 15 Dec 15:06 · last step 15 Dec 15:19</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#156</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/156.html">Morning review: when a local TSM fix is missing, say whether the game has loaded the TSM without it yet (TSM&#x27;s own load record in …</a></div>
+<div class="bd">A TSM update on 12-14 at 11:04 removed both of our local mail fixes, and the morning review only said they were missing. It now also reads TSM&#x27;s own load records and says whether the game has already run TSM without them: today …</div>
+<div class="ft">Proposed 15 Dec 06:23 · last step 15 Dec 09:00</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#152</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/152.html">Flip Finder: a purchase still waiting for its answer when you leave the tab counts as held, so the one piece per stats limit cannot miss it</a></div>
+<div class="bd">When you close the Auction House in the second between the key press and the game&#x27;s answer, Flip Finder 1.17.0 forgets that purchase, so your limit of one piece per stats can miss it until a newer price file is loaded. It was 2 …</div>
+<div class="ft">Proposed 13 Dec 21:12 · last step 14 Dec 20:10</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#151</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/151.html">Morning review: the one piece per stats block counts only pauses up to 2 minutes as buying time (now 10), so FlipPost&#x27;s posting between visits no …</a></div>
+<div class="bd">The morning review&#x27;s comparison of buying before and after your limit of one piece per stats counted FlipPost&#x27;s posting between two short buying visits as buying time. On 12-13 seven visits of 212 seconds read as 1,037 seconds, …</div>
+<div class="ft">Proposed 13 Dec 20:49 · last step 13 Dec 21:13</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#150</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/150.html">Morning review: one line on Flip Finder&#x27;s one at a time limit once 1.17.0 is loaded (rows refused per pass because a copy is held, buying per scan …</a></div>
+<div class="bd">On 12-12 you chose that Flip Finder never buys a second piece with the same stats while you hold one. Of 2,469 suffix greens bought on 12-10 to 12-12 and in the ledger by the next morning (3,491 were bought) that limit would …</div>
+<div class="ft">Proposed 13 Dec 06:25 · last step 13 Dec 09:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#149</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/149.html">Morning review: the collector problems line gives a log line without a time the time of the line above it, so a Gold Wiki push error of 12-09 …</a></div>
+<div class="bd">The morning review counted an old error as a new problem every day, and on 12-13 named it as the newest: one line of a Gold Wiki push that failed once on 12-09 has no time of its own, and it was always counted as from the last …</div>
+<div class="ft">Proposed 13 Dec 06:25 · last step 13 Dec 09:20</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#148</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/148.html">Morning review section 4: suffix greens by level band for the last 24 hours beside the 7 day figure, with new listings and gold per listing by …</a></div>
+<div class="bd">The morning review compared two weeks, so a move of the last day hid in it: on 12-13 it said level 50 to 60 suffix greens fell 2.3% while the last 24 hours sold 13.0% under the usual price. It now shows the last 24 hours by …</div>
+<div class="ft">Proposed 13 Dec 06:25 · last step 13 Dec 09:12</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#146</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/146.html">Model page: the Last full run tile and warning say how many test days a stopped try kept for the next one</a></div>
+<div class="bd">Since the owner&#x27;s yes to proposal 95, a full scoring run that the owner&#x27;s return stops keeps the test days it finished, and the next try carries on from there. The model page still read as if it started over. On 12-12 the try …</div>
+<div class="ft">Proposed 12 Dec 20:52 · last step 12 Dec 21:02</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#144</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/144.html">Performance page: go on marking the days without a guildmate&#x27;s sales for 21 days after his mail stopped (today 7), with a mark of its own, as the …</a></div>
+<div class="bd">The Performance page marks the days whose sales are not all in the trade ledger yet. Paul Magic&#x27;s sales after 12-08 8:38 PM are missing, and from 12-15 8:38 PM on the page would have taken the mark off those days, as if they …</div>
+<div class="ft">Proposed 12 Dec 15:40 · last step 12 Dec 16:13</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#143</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/143.html">Morning review: when a guildmate&#x27;s mail has been missing for over 7 days, leave out the buy days he was still sent pieces of instead of counting …</a></div>
+<div class="bd">The morning review follows the pieces you bought to see how fast they sell. Paul Magic&#x27;s sales since 12-08 are not in the trade ledger, and from 12-16 on the review would have counted the pieces he was sent as unsold, so buys …</div>
+<div class="ft">Proposed 12 Dec 14:49 · last step 12 Dec 15:24</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#140</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/140.html">Own listing score: rescale each model by a shift in log odds instead of multiplying its chances, so a chance pushed past 100% on a fast selling …</a></div>
+<div class="bd">Before a new pricing model is judged on your own listings, its sale chances are brought to the real number of sales of the day. Until 12-12 that was done by multiplying, and on a day you sold twice as fast as expected a 51% …</div>
+<div class="ft">Proposed 12 Dec 05:01 · last step 12 Dec 15:48</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#139</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/139.html">Own listing evidence: two false ledger gaps (your 1,000g guild bank withdrawals of 12-02 and 12-06) no longer hide 2,350 of your settled listings …</a></div>
+<div class="bd">The pricing model leaves out your listings that were up while TSM had lost its records. One of those recorded gaps was really your 1,000g guild bank withdrawal of 12-06, so 2,350 of your 16,480 finished listings were ignored, …</div>
+<div class="ft">Proposed 12 Dec 03:34 · last step 12 Dec 15:48</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#137</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/137.html">Morning review&#x27;s Data health lines write gold and counts of 1,000 and more with thousands separators (the high-value line, Flip Finder&#x27;s gold …</a></div>
+<div class="bd">The morning review&#x27;s Data health lines now write gold and counts of 1,000 and more with thousands separators, as its tables do since proposals 135 and 136 (the high-value line&#x27;s 1507.7g reads 1,507.7g, the hotkey batch 1000g …</div>
+<div class="ft">Proposed 11 Dec 11:10 · last step 11 Dec 11:32</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#136</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/136.html">Morning review tables: counts of 1,000 and more get thousands separators like the gold amounts (proposal 135&#x27;s follow-up: sections 1, 2, 3b, 3d and 4)</a></div>
+<div class="bd">Counts in the morning review&#x27;s tables now carry thousands separators, as the gold amounts already did (1083 sold reads 1,083, 2812 pieces reads 2,812). On today&#x27;s data 121 counts of 1,000 or more were printed bare, and every …</div>
+<div class="ft">Proposed 11 Dec 10:23 · last step 11 Dec 11:05</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#135</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/135.html">Performance page and the morning review&#x27;s ledger line: counts of 1,000 and more get thousands separators like the gold amounts (16475 flips reads …</a></div>
+<div class="bd">Counts on the Performance page and in the morning review&#x27;s ledger line now carry thousands separators, as the gold amounts already did. On the 12-11 page 50 counts of 1,000 or more were printed bare (16475 flips now reads …</div>
+<div class="ft">Proposed 11 Dec 10:03 · last step 11 Dec 10:23</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#134</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/134.html">Morning review and Performance page: a guildmate who still holds our pieces stays a poster while his file is stale, instead of dropping out of the …</a></div>
+<div class="bd">The Performance page and the morning review keep waiting for a guildmate whose data stopped coming, instead of dropping him once the owner&#x27;s own mail moves on. Paul Magic&#x27;s file came back 22 hours after his newest sale or …</div>
+<div class="ft">Proposed 11 Dec 09:41 · last step 11 Dec 09:59</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#133</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/133.html">Performance page: the By day table marks the days whose sales are not all in the ledger yet (each poster&#x27;s newest sale or failed listing, the …</a></div>
+<div class="bd">The Performance page&#x27;s By day table now marks the days whose sales are not all in the ledger yet and names each poster&#x27;s newest sale or failed listing. Paul Magic&#x27;s rows stopped at 12-08 20:38, so Dec 08 to Dec 10 (754g, 896g, …</div>
+<div class="ft">Proposed 11 Dec 09:29 · last step 11 Dec 09:41</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#132</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/132.html">Morning review: check TSM&#x27;s two local Mail.lua fixes each by its own mark (Open All 11-26, one record per mail 12-02), and say in the mail take …</a></div>
+<div class="bd">The morning review now checks each of the two local fixes in TSM&#x27;s mail recorder file by its own mark. Before, it looked only for the start both marks share, so it read present when only one of them was there, as could happen …</div>
+<div class="ft">Proposed 11 Dec 09:04 · last step 11 Dec 09:25</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#131</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/131.html">Morning review 3d: the Flip Finder margin columns also split by level band, as the all levels columns show the level mix (thin buys look better …</a></div>
+<div class="bd">The morning review&#x27;s margin section now also pools its buy days by level band, because its all levels columns made thin buys look better per gold mostly from the level mix: about half the thin pieces are cheap level 1 to 19 …</div>
+<div class="ft">Proposed 11 Dec 06:19 · last step 11 Dec 08:59</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#130</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/130.html">Morning review: the Auctioning operation TSM really uses for the flip pieces in each poster&#x27;s profile (Flip Finder group and subgroups), to look …</a></div>
+<div class="bd">Entourage Bank&#x27;s posting addon refused 398 of 433 of our pieces because, in his TSM, the Flip Finder group takes TSM&#x27;s built-in #Default operation instead of Flip Sell, and nothing in the morning review could see it, as its …</div>
+<div class="ft">Proposed 11 Dec 03:14 · last step 11 Dec 03:30</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#128</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/128.html">Morning review: the Flip Finder buy records line names each purchase the importer refuses only for a server clock step (time, item, suffix, gold, …</a></div>
+<div class="bd">A real 0.70g purchase of 12-09 23:29 is missing from the buy records because the game stamped its confirmation 1 second before its request, and since then about half of the collector&#x27;s log lines repeat that one refused record. …</div>
+<div class="ft">Proposed 10 Dec 22:07 · last step 10 Dec 22:23</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#127</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/127.html">Morning review: a Data health line on day counting (failed listings counted in days): Flip Sell&#x27;s post cap in TSM, the price file&#x27;s dayfail flag …</a></div>
+<div class="bd">Since 12-09 15:07 every play session loaded a price file that counts failed listings one by one instead of one per day, because Flip Sell&#x27;s post cap in TSM was changed, and the stop at 4 failures then catches about twice as …</div>
+<div class="ft">Proposed 10 Dec 16:21 · last step 10 Dec 16:45</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#126</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/126.html">Morning review: a Data health line checks the Gold Wiki entry (HELPER_RUN item 9) of every proposal whose status changed since the previous …</a></div>
+<div class="bd">The morning review used to check by hand that every proposal whose status changed has its Gold Wiki entry, and nobody checked that the entries follow the written chart rules: 16 of 125 did not. Now a Data health line does both …</div>
+<div class="ft">Proposed 10 Dec 15:43 · last step 10 Dec 16:02</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#125</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/125.html">Books readout (shadow_trials.py) keeps a copy of its JSON in data/daily_review/out, named by the run&#x27;s start, as the review&#x27;s numbers file does …</a></div>
+<div class="bd">The morning review&#x27;s books readout (the one set of books line under each trial) used to vanish with the review&#x27;s own work folder, so none of the three files the review cites since 12-08 survived. Now each run also keeps a copy …</div>
+<div class="ft">Proposed 10 Dec 15:26 · last step 10 Dec 15:39</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#124</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/124.html">Morning review FlipPost line: the newest live plan&#x27;s pieces not posted and why, each guildmate&#x27;s last load against the shared folder&#x27;s FlipPost, …</a></div>
+<div class="bd">The morning review now says, for each poster, what FlipPost&#x27;s newest plan priced, what it left in the bags and why, and what its run really posted, and it flags a guildmate whose game has not loaded the FlipPost the shared …</div>
+<div class="ft">Proposed 10 Dec 15:00 · last step 10 Dec 15:22</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#123</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/123.html">Morning review keeps a copy of its numbers file in the data folder (review_data.py --out), so the file REVIEWS.md cites still exists after the …</a></div>
+<div class="bd">The morning review&#x27;s numbers file used to vanish every day with the review&#x27;s own work folder, so none of the ten files since 11-30 survived and nobody could check a number the review quoted. Now each run also keeps a copy in …</div>
+<div class="ft">Proposed 10 Dec 10:50 · last step 10 Dec 11:12</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#122</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/122.html">Morning review: warn in the &#x27;your part only&#x27; rows when FlipMail&#x27;s flip greens setting mails pieces the rows count as yours</a></div>
+<div class="bd">The morning review&#x27;s &#x27;your part only&#x27; rows count every item bought since your 100 / 0 / 0 split as yours. They now read FlipMail&#x27;s flip greens setting from your saved files and add one warning line if it is ever &#x27;mail&#x27;, which …</div>
+<div class="ft">Proposed 10 Dec 09:38 · last step 10 Dec 09:55</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#121</span>
+<span>Research</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/121.html">Books readout (shadow_trials.py): stop an ended trial&#x27;s window at its switch off, so it reads the same days as the measure that decided (P67: -18% …</a></div>
+<div class="bd">The &#x27;one set of books&#x27; check beside each trial now stops a trial&#x27;s window when the trial ended, instead of running on into days when both halves were priced the same. Proposal 67&#x27;s books reading goes back from -11% to -18%, the …</div>
+<div class="ft">Proposed 10 Dec 06:23 · last step 10 Dec 09:36</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#120</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/120.html">Morning review 3b &#x27;your part only&#x27;: give each mail split its load time and count every item bought after the 100 / 0 / 0 split (12-09 21:15), not …</a></div>
+<div class="bd">The morning review&#x27;s &#x27;your part only&#x27; rows now give each mail split the time it began, so a piece counts as yours when every split from its purchase on kept it with you. Since your 100 / 0 / 0 split of 12-09 21:15 every item …</div>
+<div class="ft">Proposed 10 Dec 06:23 · last step 10 Dec 09:12</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#119</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/119.html">Price optimiser: leave our listings priced under 0.98 x the vendor price (FlipPost 2.13.0&#x27;s 95% vendor posts) out of its own-listing corrections …</a></div>
+<div class="bd">FlipPost 2.13.0 posts every refused green at 95% of its vendor price, also in your own game, and the price optimiser learns how fast your listings sell from all of them. Such a cheap post sells within minutes and would make …</div>
+<div class="ft">Proposed 10 Dec 04:44 · last step 12 Dec 15:13</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#118</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/118.html">Morning review: after a trial ends with its switch off, read back by itself that later price runs stopped writing its pieces</a></div>
+<div class="bd">After a trial is switched off, a round used to check by hand that the price runs stopped applying its rule. The morning review now does it every day for 21 days: on real records it found proposal 3 clean (59 price runs since …</div>
+<div class="ft">Proposed 9 Dec 15:48 · last step 9 Dec 15:55</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#117</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/117.html">Daily review: a quiet guildmate stays a poster while the buy days followed hold his pieces, so sections 3b, 3c and 3d do not count his half as unsold</a></div>
+<div class="bd">The morning review counted a guildmate as a poster only while he had a fifth of the last 3 days&#x27; sales. Paul Magic, quiet since 12-07, would drop out once your mail passed 12-10 18:19, and the tables that follow purchases would …</div>
+<div class="ft">Proposed 9 Dec 15:22 · last step 9 Dec 15:36</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#116</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/116.html">Daily review: follow each suffix green piece to its own poster&#x27;s mail cut-off, so a quiet guildmate no longer freezes sections 3b, 3c and 3d</a></div>
+<div class="bd">The morning review&#x27;s tables that follow purchases froze at buy day 12-04 because Paul Magic has not synced since 12-07. They now also show your own part of the newer days, the items the mail split keeps with you, followed to …</div>
+<div class="ft">Proposed 9 Dec 15:05 · last step 9 Dec 15:25</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#115</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/115.html">Flip Finder: a row you look up by hand keeps the copies it just saw (the lookup stamps when and against which browse row it found them, as the …</a></div>
+<div class="bd">When you click a row, Flip Finder now keeps the other copies its lookup just found, instead of throwing them away because an older look-ahead&#x27;s time stamp had run out. Up to 1.16.2 that could make a row ready for Buy as if …</div>
+<div class="ft">Proposed 9 Dec 09:49 · last step 12 Dec 18:50</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#114</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/114.html">Morning review: a weapons rule line that reads proposals 39 and 43&#x27;s written follow-up rules every morning (their out of sample weapons, bought …</a></div>
+<div class="bd">Proposals 39 and 43 stopped buying weapons that lost gold after deposits, each with a written rule for when to switch it back off. The morning review now applies both rules every day instead of a hand check. On 12-09 the 31 …</div>
+<div class="ft">Proposed 9 Dec 09:23 · last step 9 Dec 09:38</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#113</span>
+<span>Research</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/113.html">Study (read only): is there a posting queue again? Hours from purchase to won mail taken and first listing, what pieces bought into a mailbox …</a></div>
+<div class="bd">A read-only study of whether bought pieces sit in a full mailbox again. On the 12-08 evening two thirds of the 990 purchases made at the mailbox had their mail taken within the hour, but 260 purchases (344g) were still untaken …</div>
+<div class="ft">Proposed 9 Dec 06:24 · last step 9 Dec 09:06</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#112</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/112.html">Morning review: the snapshot gap line names the hours lost to the index race (proposal 100) instead of blaming the collector or Blizzard&#x27;s API</a></div>
+<div class="bd">The morning review blamed the collector or Blizzard for every pause over 90 minutes while the PC was on. Three of the four pauses in the 24 hours to 12-09 05:30 were single hours lost to the index race that proposal 100 fixes, …</div>
+<div class="ft">Proposed 9 Dec 05:24 · last step 9 Dec 05:41</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#111</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/111.html">Morning review: count our house&#x27;s snapshots that reached us about an hour late (the index race proposal 100 fixes), so the cost of waiting on 100 …</a></div>
+<div class="bd">After the 12-08 maintenance most of our auction house snapshots reached us an hour after they were published, because the collector waited for the next index move: 10 of 11 from 12-08 16:23 to 12-09 03:23, none in the 7 days …</div>
+<div class="ft">Proposed 9 Dec 05:06 · last step 9 Dec 05:18</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#110</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/110.html">Morning review: the held stock check and waiting pile lines stop saying the game lists only the first 50 mails; they give the listed count …</a></div>
+<div class="bd">The morning review used to say the game lists only the first 50 mails of a mailbox, but FlipMail saw up to 91 listed in your mailbox and 100 in Paul Magic&#x27;s, so after proposal 109 the report contradicted itself. It now says a …</div>
+<div class="ft">Proposed 9 Dec 04:40 · last step 9 Dec 05:01</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#109</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/109.html">Morning review: the held stock check says how many mails each mailbox held beyond what the game listed at FlipMail&#x27;s last run before each TSM file …</a></div>
+<div class="bd">The morning review now also counts the mails sitting past what the game lists in a full mailbox: no character file can see a piece in those. At the last mail run before each file was saved your mailbox held 369 mails with 85 …</div>
+<div class="ft">Proposed 9 Dec 04:24 · last step 9 Dec 04:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#108</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/108.html">Morning review: the held stock check says how many items FlipMail mailed to each helper after his returned file was saved, so the pieces not seen …</a></div>
+<div class="bd">The morning review counts the held suffix pieces that no character file sees, and that count grew from 1,051 to 2,347 in two days, which looked like sales the ledger missed. It now also counts what FlipMail mailed to each …</div>
+<div class="ft">Proposed 9 Dec 03:56 · last step 9 Dec 04:21</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#107</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/107.html">Morning review: a raid materials watch for two weeks from the raid opening of 12-09 (Black Lotus, Arcane Crystal and six other raid candidates: …</a></div>
+<div class="bd">Raids open on 12-09, and the morning review had nothing on the raid materials, so watching Black Lotus and Arcane Crystal near their reported 50g Black Market price was done by hand. Until 12-22 the review now shows eight raid …</div>
+<div class="ft">Proposed 9 Dec 03:22 · last step 9 Dec 03:47</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#106</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/106.html">Morning review: the full price run line says how long scoring now takes on the graphics card and how much card scoring the owner&#x27;s returns threw …</a></div>
+<div class="bd">The morning review counted how often your return to the PC stopped the full price run, but not what it cost. Scoring on the graphics card now takes 356 minutes, up from 48 to 80 a week earlier, and in the 24 hours before 12-09 …</div>
+<div class="ft">Proposed 9 Dec 02:48 · last step 9 Dec 03:17</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#105</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/105.html">Morning review: the Flip Finder scan pass line also counts the complete passes in Flip Finder&#x27;s scan record when the 800 line log has dropped …</a></div>
+<div class="bd">The morning review&#x27;s line on Flip Finder&#x27;s scan passes read only the addon&#x27;s log, which keeps its newest 800 lines. On 12-08 hotkey presses and look-ahead lines had pushed every pass line out, so it said none in the last 24 …</div>
+<div class="ft">Proposed 8 Dec 17:11 · last step 8 Dec 17:51</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#104</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/104.html">Morning review: one Data health line with Flip Finder&#x27;s settings in the newest save that differ from the addon&#x27;s defaults, and any setting changed …</a></div>
+<div class="bd">The morning review now lists the Flip Finder settings your game really runs with that differ from the addon&#x27;s defaults, anything changed since the save before, and the setting changes Flip Finder logged in the last 24 hours. …</div>
+<div class="ft">Proposed 8 Dec 16:38 · last step 8 Dec 17:05</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#103</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/103.html">Model training cores follow the background governor: while bg_governor.py runs, pricing/gentle.py widens a run to all cores only when the governor …</a></div>
+<div class="bd">Two pieces of code choose which processor cores the pricing runs use, and they disagreed. The run&#x27;s own rule put training on all cores 2 minutes after the last key press even while WoW was running, where the background governor …</div>
+<div class="ft">Proposed 8 Dec 16:11 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#102</span>
+<span>Data</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/102.html">Seller watch (stopped since 11-23): never record a missing index time and read a damaged index record as none, the same guard as proposal 101, so …</a></div>
+<div class="bd">The seller watch (the one day watch of two players on the neutral auction houses, stopped since 11-23) had the same weak spot proposal 101 fixes in the price collector: one Blizzard answer without a time would have made it fail …</div>
+<div class="ft">Proposed 8 Dec 15:54 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#101</span>
+<span>Data</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/101.html">Snapshot collector: never record a missing index time (Blizzard&#x27;s index answer without Last-Modified), and read a damaged index record as none, so …</a></div>
+<div class="bd">If Blizzard ever answered once without a time on its auction index, the price collector would write a broken record and then fail on every run until someone repaired its database by hand, so prices, Flip Finder&#x27;s data and every …</div>
+<div class="ft">Proposed 8 Dec 15:29 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#100</span>
+<span>Data</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/100.html">Snapshot collector: look again for our house&#x27;s snapshot when the auction index moves a few seconds before our house publishes (as the extra houses …</a></div>
+<div class="bd">The price collector sometimes saw Blizzard&#x27;s auction index move a few seconds before our auction house published its new snapshot, took that as nothing new and waited an hour, so that hour&#x27;s data came an hour late or was lost. …</div>
+<div class="ft">Proposed 8 Dec 14:48 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#99</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/99.html">Morning review: a high-value buying line by game load (largest load, any past 250g), proposal 97 with its round 2 fix (a data time shared by …</a></div>
+<div class="bd">The morning review now shows Flip Finder&#x27;s high-value buys by game load, the way its 250g cap a load counts, and says todo 1178 can close only when one load provably passed 250g. It is the rejected proposal 97 with the fix its …</div>
+<div class="ft">Proposed 8 Dec 10:52 · last step 8 Dec 11:08</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#98</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/98.html">Morning review: the waiting pile line values each poster&#x27;s pile at cost, gives a helper&#x27;s newest sale of ours, and says &#x27;to look at&#x27; when a helper …</a></div>
+<div class="bd">The morning review&#x27;s waiting pile line now says what each poster&#x27;s held pieces were bought for and a helper&#x27;s newest sale, and adds a &#x27;to look at&#x27; line when a helper holds 50 or more of our pieces with none up for sale. On …</div>
+<div class="ft">Proposed 8 Dec 09:40 · last step 8 Dec 09:50</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#96</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/96.html">Daily review: name every poster (Paul Magic&#x27;s sales and mail are counted and labelled as yours in section 1 and the mail cut-off)</a></div>
+<div class="bd">The morning review now names every seller: the owner&#x27;s own characters are &#x27;you&#x27;, each helper gets his own column and name, and a player in no list is shown by his name, never as &#x27;you&#x27;. Before, only Entourage Bank counted as a …</div>
+<div class="ft">Proposed 8 Dec 06:21 · last step 8 Dec 09:09</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#95</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/95.html">Full price run: when the owner&#x27;s return stops its scoring, keep the test days it finished and its own data build, and carry on at the next test …</a></div>
+<div class="bd">When you came back to the PC during the nightly full price run, its scoring stopped and everything it scored was thrown away: from 12-04 to 12-07, 790 minutes of scoring went that way and only 3 of 16 passes finished. This …</div>
+<div class="ft">Proposed 7 Dec 22:39 · last step 12 Dec 15:04</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#94</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/94.html">Morning review: one line per poster on FlipPost&#x27;s runs in the last 24 h (posted directly or left to TSM&#x27;s post scan, vendor posts, version …</a></div>
+<div class="bd">The morning review now has one line per poster on what FlipPost&#x27;s posting runs did in the last 24 hours: pieces posted directly, put aside, handed to TSM&#x27;s slower post scan, vendor posts and the version loaded, with a &#x27;to look …</div>
+<div class="ft">Proposed 7 Dec 21:19 · last step 7 Dec 21:34</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#93</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/93.html">Live price test: leave out our listings priced under the vendor price (FlipPost 2.11&#x27;s 95% vendor posts), so they never count as a test price&#x27;s sale</a></div>
+<div class="bd">FlipPost now posts the guildmates&#x27; pieces at the vendor stop on the auction house at 95% of the vendor price for 2 hours. A sale that no hourly snapshot saw is treated as a normal 24 hour listing, and 14% to 18% of our sales …</div>
+<div class="ft">Proposed 7 Dec 20:50 · last step 12 Dec 15:13</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#92</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/92.html">Helper rounds chain on at once only for proposals a round can still act on: an approved proposal counts only when the owner&#x27;s yes came after the …</a></div>
+<div class="bd">After each scheduled round the helper rounds start the next one at once while a proposal waits to be built or switched on, and they counted proposals you said yes to that wait for the guildmate&#x27;s game, which no round can …</div>
+<div class="ft">Proposed 7 Dec 17:54 · last step 12 Dec 21:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#91</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/91.html">Morning review: check yesterday&#x27;s low risk changes from the Data health line (proposal 90) instead of git log, behind a switch</a></div>
+<div class="bd">Every morning the review checked the changes that went live by themselves the day before by looking for their merges by hand, which found only some of them: of the 18 due so far it listed 16 and did not flag a chart file one of …</div>
+<div class="ft">Proposed 7 Dec 17:27 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#90</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/90.html">Daily review: a Data health line that reads what each low risk change&#x27;s merge really brought (main&#x27;s reflog) against its file check, so the …</a></div>
+<div class="bd">Every morning the review checks the changes that went live by themselves the day before, but it looked for their merges in a way that sees only some of them: on 12-07 it could trace 6 of 19 and missed one that carried files its …</div>
+<div class="ft">Proposed 7 Dec 17:13 · last step 7 Dec 17:24</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#89</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/89.html">Daily review data health: the longest gap between auction house snapshots in the last 24 h, with Windows&#x27; own record of an unexpected shutdown, …</a></div>
+<div class="bd">On 12-07 the PC went down without a clean shutdown and the collector took no auction house snapshot from 05:04 to 16:04, yet the morning review called the collector healthy. Its Data health section now names every gap over 90 …</div>
+<div class="ft">Proposed 7 Dec 16:35 · last step 7 Dec 16:56</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#88</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/88.html">Queue: a low risk change goes live only if what its merge really brought is on the low risk list (a commit after the check went in unchecked), …</a></div>
+<div class="bd">Changes that cannot touch prices, buying or the game go live by themselves once a file check says every changed file is harmless, but the check ran before the merge, so anything committed after it went in unchecked. Read …</div>
+<div class="ft">Proposed 7 Dec 16:31 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#87</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/87.html">Price formula refit: scan_market looks at each snapshot&#x27;s live listings only, instead of all 3.9 million suffix listings ever seen (same output, …</a></div>
+<div class="bd">The hourly price formula refit looked at all 3.9 million suffix listings ever collected once for every one of 586 snapshots, so it got slower every hour. Looking only at the listings up at each snapshot gives exactly the same …</div>
+<div class="ft">Proposed 7 Dec 03:05 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#86</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/86.html">Daily review section 3d: suffix greens followed from purchase by Flip Finder&#x27;s margin at the buy (under 2g or 2g and up), so the Profit 1g buys …</a></div>
+<div class="bd">The daily review now follows every suffix green from its purchase by how thin Flip Finder&#x27;s margin was (its estimate minus the price paid, under 2g or 2g and up), with each buy day marked by the Profit setting it was bought at, …</div>
+<div class="ft">Proposed 6 Dec 22:53 · last step 6 Dec 23:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#85</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/85.html">Trade goods page: its three slow reads of commodity auctions start at a rowid floor (same rows, about 30 s less each hourly push and far less disk …</a></div>
+<div class="bd">The trade goods page read three windows of the collector&#x27;s commodity auctions by walking all 13.4 million of them, which took about 33 seconds of every hourly push and a lot of disk work while the game runs. Starting each read …</div>
+<div class="ft">Proposed 6 Dec 22:29 · last step 12 Dec 15:03</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#82</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/82.html">Ledger: cut TSM&#x27;s doubled sale rows on the owner&#x27;s own characters too (SALE_SEEN_CUT checks only the guildmates&#x27; rows), behind a switch that …</a></div>
+<div class="bd">When a sale mail is taken twice, TSM can write one sale as a row of two, and the ledger&#x27;s cut for that only looked at the guildmates&#x27; rows. Since 12-03 the owner&#x27;s own rows carry the same fault: the snapshots saw one copy sold …</div>
+<div class="ft">Proposed 6 Dec 16:06 · last step 12 Dec 15:13</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#81</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/81.html">Daily review gap line: how many of the window&#x27;s sale mails TSM stored a row for, the listing deposits back, and the gold that did not come by …</a></div>
+<div class="bd">The morning review&#x27;s ledger gap line now says how many of the window&#x27;s sale mails TSM recorded, the listing deposits that came back with them, and the gold left for a trade or the guild bank. On gap 3 (12-06) TSM had a sale row …</div>
+<div class="ft">Proposed 6 Dec 06:23 · last step 6 Dec 15:57</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#80</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/80.html">Model B&#x27;s first day cross fits folded by a fixed key of each pool&#x27;s label (not pool % 5), behind a switch that starts off, with the proof that old …</a></div>
+<div class="bd">Model B&#x27;s first-day cross fit grouped pools by their number, and pool numbers change between data builds, so the first day&#x27;s 5 fits and every old test day&#x27;s score kept moving. Grouping pools by a fixed key of their label makes …</div>
+<div class="ft">Proposed 6 Dec 06:23 · last step 12 Dec 15:48</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#77</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/77.html">Trial verdicts wait for real evidence: the early clearly-worse stop needs 30 sales a side, p 0.01 and a second look a day later; economic verdicts …</a></div>
+<div class="bd">Trials are no longer switched off on a handful of sales: the early &#x27;clearly worse&#x27; stop needs day 2, 30 sales on each half, a strict test and the same result a day later, and a keep or switch-off needs the paper and the …</div>
+<div class="ft">Proposed 5 Dec 06:57 · last step 12 Dec 15:02</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#75</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/75.html">Daily review held stock check reads every helper&#x27;s returned TSM file (Paul Magic&#x27;s too), as the waiting pile line does</a></div>
+<div class="bd">The daily review&#x27;s held stock check now reads every helper&#x27;s returned game file, not only the first helper&#x27;s. It had counted Paul Magic&#x27;s pieces as not seen anywhere, pointing at a leak of about 1,630 pieces that was not there: …</div>
+<div class="ft">Proposed 5 Dec 06:23 · last step 6 Dec 03:16</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#74</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/74.html">Price runs: a lock knows its owner and is taken exclusively, and a full run keeps it while it scores (proposal 60&#x27;s lock-safety half alone), …</a></div>
+<div class="bd">Made the price runs&#x27; busy marker safe: it now records which run holds it, only that run can remove it, and a marker left by a run that was killed no longer blocks the hourly price runs. In a test with real separate runs, the …</div>
+<div class="ft">Proposed 5 Dec 05:12 · last step 12 Dec 15:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#71</span>
+<span>Data</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/71.html">Keep every guildmate&#x27;s sync log (his game&#x27;s save times and price copy times), which his PC trims to its last 200 lines</a></div>
+<div class="bd">Each guildmate&#x27;s PC keeps only the last 200 lines of its sync log (about 4 days), and those lines are the only record of when his game saved and when each price file reached him. Switched on at the owner&#x27;s yes on 12-12, every …</div>
+<div class="ft">Proposed 5 Dec 05:10 · last step 12 Dec 20:45</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#70</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/70.html">Ledger: count the guildmates&#x27; vendor sales of suffix greens and match every exit in time order (two switches that start off)</a></div>
+<div class="bd">The guildmates now sell our failed pieces to a vendor, but the ledger took only their auction sales, so a vendored piece stayed counted as held until it was written off a week later with no money back. With the two switches …</div>
+<div class="ft">Proposed 5 Dec 05:08 · last step 12 Dec 14:57</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#69</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/69.html">Ledger: each Flip Finder purchase counts for one TSM buy row only, so two doubled rows of two purchases stop keeping 4 pieces for 2 (behind an off …</a></div>
+<div class="bd">TSM sometimes writes two Flip Finder purchases made a minute apart as two rows of 2, and the ledger counted 2 pieces on each row: 4 pieces for 2. With the switch each Flip Finder purchase counts for one row only, which on 12-05 …</div>
+<div class="ft">Proposed 5 Dec 05:08 · last step 12 Dec 14:55</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#64</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/64.html">Learned estimate job builds the inputs only for the sales it has not stored yet (about 1,000 a run) instead of all 346,000, same results, behind a …</a></div>
+<div class="bd">The learned estimate job, which feeds the buy caps, rebuilt the inputs of all about 350,000 sales on every run although only the sales it has not stored yet can change anything. Building only those cut a run from 197 s to 70 s …</div>
+<div class="ft">Proposed 4 Dec 22:02 · last step 5 Dec 04:34</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#62</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/62.html">Daily review data health: Flip Finder&#x27;s newest scan passes in the saved file and what they refused (do-not-buy, learned estimate cap, slow …</a></div>
+<div class="bd">The daily data review now shows what Flip Finder&#x27;s scan turned down in the owner&#x27;s game: listings on the do-not-buy list, over the learned estimate buy cap and with a slow suffix, per scan pass, and whether the newest data file …</div>
+<div class="ft">Proposed 4 Dec 21:40 · last step 4 Dec 21:56</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#61</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/61.html">Daily review: a Data health line on mail takes in the owner&#x27;s game (requests, mails taken, refused by the mail server, full bags, pace a second), …</a></div>
+<div class="bd">The daily data review now has a line on taking mail in the owner&#x27;s game: how many take requests, how many mails were taken, how many the mail server refused, likely for being asked too soon, how many failed on full bags, and …</div>
+<div class="ft">Proposed 4 Dec 21:18 · last step 4 Dec 21:32</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#59</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/59.html">Trial measures count a piece only from when the change first reached it (MEASURE CONTRACT, new measures only)</a></div>
+<div class="bd">A trial&#x27;s score counted pieces the change had not reached yet: when a price run recorded a piece for the first time, its earlier sales and stock counted from the trial&#x27;s start. One such piece moved the level 50+ price trial …</div>
+<div class="ft">Proposed 4 Dec 16:51 · last step 4 Dec 19:51</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#58</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/58.html">Net worth page: count the guildmate&#x27;s sales as the trade ledger does (no second 5% cut, without the sale rows TSM wrote twice), behind a switch</a></div>
+<div class="bd">The net worth page adds back the sales the guildmate made for you, but it took the auction house&#x27;s 5% cut a second time (TSM already records the price after the cut) and still counted 120 sale rows TSM wrote twice. On all his …</div>
+<div class="ft">Proposed 4 Dec 15:29 · last step 4 Dec 19:51</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#57</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/57.html">Price formula refit: the time split check remembers each suffix&#x27;s floor multiple and each piece&#x27;s own sales median instead of sorting them again …</a></div>
+<div class="bd">A speed change to the hourly price refit&#x27;s slowest step, the check that sets every price&#x27;s low to high range. It sorted the same two lists again for every one of about 117,000 test sales; with the switch on it sorts each once. …</div>
+<div class="ft">Proposed 4 Dec 10:42 · last step 4 Dec 19:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#56</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/56.html">Daily review: a Data health line on the full price run (last completed, stops and give-ups in 24 h, hourly model price runs completed, a full run …</a></div>
+<div class="bd">The daily data review now shows the full price run in one line: when it last finished, how often it stopped for the owner, how many hourly price runs completed and how old the newest one is. On 12-04 a full run held the price …</div>
+<div class="ft">Proposed 4 Dec 10:28 · last step 4 Dec 10:39</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#55</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/55.html">Scheduled full price run: when its scoring would START on the CPU only because the PC was used in the last 10 min, stop and let the launcher wait …</a></div>
+<div class="bd">A change to when the scheduled full price run scores its models. If the owner touched the PC while it loaded its data, scoring started on the slower CPU and held the price run lock for hours (160 minutes on 11-29, then stopped …</div>
+<div class="ft">Proposed 4 Dec 10:05 · last step 4 Dec 19:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#54</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/54.html">Scheduled full price run: when the owner&#x27;s return ends the GPU scoring pass, stop the run (the launcher restarts it on the graphics card once the …</a></div>
+<div class="bd">A change to how the scheduled full price run treats the owner coming back to the PC while it scores models on the graphics card. Before, the whole scoring started over on the slower CPU; on 12-04 a key at 03:08 threw away 108 …</div>
+<div class="ft">Proposed 4 Dec 09:48 · last step 4 Dec 19:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#53</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/53.html">Price formula refit: run the time split check at most every 6 hours and reuse its spread in between (today 334 of the refit&#x27;s 531 s, every hour)</a></div>
+<div class="bd">A speed change to the hourly price refit: its slowest step, the check that sets every price&#x27;s low to high range (334 of 531 seconds on 12-04), now runs once every 6 hours and its range is reused in between. Replayed on 6 hourly …</div>
+<div class="ft">Proposed 4 Dec 06:31 · last step 4 Dec 19:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#51</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/51.html">own.trace: SQLite drops the other suffixes of the traced items itself (3.07 million rows read down to 0.73 million; same rows), behind a switch</a></div>
+<div class="bd">The own listing trace read every listing of each traced item, all suffixes, and threw most away. Letting the database drop the other suffixes reads 0.73 instead of 3.07 million rows, 33 to 12.5 seconds a call, with the same …</div>
+<div class="ft">Proposed 4 Dec 02:59 · last step 4 Dec 19:33</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#50</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/50.html">Price run: the path values reuse each piece&#x27;s sale chance already worked out at exactly the same price (86% of those chances; same prices), behind …</a></div>
+<div class="bd">The price run worked out each piece&#x27;s sale chance again at prices it had already done in the same run. Reusing them, only 40,593 of 293,580 piece prices are worked out, and every price is bit for bit the same. Live since 12-04 …</div>
+<div class="ft">Proposed 4 Dec 02:59 · last step 4 Dec 19:33</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#49</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/49.html">Price run: reuse model B&#x27;s per-day fits when their inputs are byte for byte the same (27 fits an hour; same prices), behind a switch</a></div>
+<div class="bd">Every hourly price run refitted model B 27 times, about 330 CPU seconds, though most fits had exactly the same inputs as the hour before. Reusing a saved fit when the inputs match reuses 22 of the 27 an hour later, with the …</div>
+<div class="ft">Proposed 4 Dec 02:59 · last step 4 Dec 19:33</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#48</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/48.html">Hourly price run: leave out the learned reference lref_ml, which no price uses (about 80% of the data step; same prices), behind a switch</a></div>
+<div class="bd">The hourly price run built a learned reference that no price in force reads. Leaving it out of the hourly build cuts the data step from 859 to 168 CPU seconds with every price the same. Live since 12-04 at the owner&#x27;s yes.</div>
+<div class="ft">Proposed 4 Dec 02:59 · last step 4 Dec 19:33</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#47</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/47.html">Count a variant&#x27;s failed listings across all posters (not per poster) for the stop at 4 failures and for proposal 41</a></div>
+<div class="bd">The price add-on counted a piece&#x27;s failed listings only from the poster&#x27;s own records, so pieces the owner had already failed with before the guildmate took over looked fresh to him. Those relists sold only 16% of the time, and …</div>
+<div class="ft">Proposed 4 Dec 01:41 · last step 4 Dec 19:51</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#46</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/46.html">Daily review: the real waiting pile per helper (pieces that reached him less his auctions up) in place of the ledger&#x27;s &#x27;never listed&#x27; count</a></div>
+<div class="bd">The ledger&#x27;s &#x27;never listed&#x27; count (1,465 pieces) was being read as a posting queue, but it only means no listing end or sale was seen yet. The daily review now shows the waiting pile each poster&#x27;s saved game files can see: 7 …</div>
+<div class="ft">Proposed 3 Dec 23:30 · last step 4 Dec 09:43</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#45</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/45.html">Performance page: lost deposits and the helper fee beside flip profit, and three daily numbers (net per piece bought 4 to 7 days ago, gold within …</a></div>
+<div class="bd">The performance page showed profit on completed flips with no deposits and no fee anywhere. It now takes off the deposits lost on expired listings and the helper&#x27;s agreed fee: 15,980g of flip profit reads 10,804g after both. It …</div>
+<div class="ft">Proposed 3 Dec 23:30 · last step 4 Dec 04:09</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#43</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/43.html">Proposal 39&#x27;s weapons line from vendor 1.67 gold down to 0.42 gold (weapons under 0.42 gold stay bought)</a></div>
+<div class="bd">Weapons with a vendor price between 0.42g and 1.67g were still bought, and in our purchases of 11-18 to 11-28 they lost 2.15g a piece after deposits, while cheaper weapons made 0.30g. Moving the weapon line down to 0.42g stops …</div>
+<div class="ft">Proposed 3 Dec 23:30 · last step 4 Dec 19:51</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#42</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/42.html">Flip Finder does not buy a piece the market already declined: listing up 3 hours or more and estimate over 1.25 to 1.5 x the variant&#x27;s own median …</a></div>
+<div class="bd">Flip Finder bought some pieces from listings that had already sat 3 hours or more, which the market had passed over. In 14 days of our purchases those lost 1.16g a piece after deposits while the rest made 1.22g. The first step …</div>
+<div class="ft">Proposed 3 Dec 23:30 · last step 4 Dec 19:49</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#40</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/40.html">Price formula refit: the time split check reuses each comparable pool&#x27;s numbers instead of recounting them for every test sale (same output, …</a></div>
+<div class="bd">A speed change to the hourly price refit: its check of past prices recounted the same comparable sales for every one of about 115,000 test sales. Remembering them gives exactly the same result (all 329,681 sales compared) and …</div>
+<div class="ft">Proposed 3 Dec 21:24 · last step 3 Dec 22:34</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#39</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/39.html">Buy fewer melee and ranged weapons: stricter rule or skip (measured trial, split by item)</a></div>
+<div class="bd">Flip Finder stops buying melee and ranged weapons whose vendor price is 1.67g or more, so each failed listing costs a deposit of 1g or more. Bought 11-18 to 11-28, these 115 weapons sold only 73% and lost 298g after deposits …</div>
+<div class="ft">Proposed 3 Dec 21:19 · last step 3 Dec 22:26</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#36</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/36.html">Daily review data health: how long the hourly price push takes, the last 24 h against the 7 days before, and its slowest step</a></div>
+<div class="bd">A report line: the hourly price push has been getting slower, from a median 0.2 minutes a run on 11-12 to 11.1 minutes on 12-03, mostly the price formula refit step. The daily review now shows the last 24 hours against the week …</div>
+<div class="ft">Proposed 3 Dec 17:12 · last step 3 Dec 17:28</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#35</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/35.html">Daily review section 1: the Bought and Spent columns show stacks of trade goods apart from pieces bought one by one</a></div>
+<div class="bd">A report fix: the daily review counted every unit in a stack of trade goods as a piece bought, so 12-01 showed 4,061 bought when only 753 pieces were bought one by one and 3,308 were units in 8 stack buys (918g of the 1,907g …</div>
+<div class="ft">Proposed 3 Dec 16:47 · last step 3 Dec 17:00</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#34</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/34.html">Queue: a helper round&#x27;s claim goes back after 2 hours instead of 8 (rounds stop at 60 minutes), behind a switch</a></div>
+<div class="bd">A queue fix: a helper round is stopped after 60 minutes, but a claim it leaves behind blocks that proposal for 8 hours. On 12-03 that held proposal 33 until 18:17 while later rounds found nothing to build. Releasing round …</div>
+<div class="ft">Proposed 3 Dec 16:18 · last step 3 Dec 21:15</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#32</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/32.html">Daily review: each new ledger gap says what came in by mail in its window (mails by kind, gold in them) from the price bridge&#x27;s mail take log</a></div>
+<div class="bd">A report change: when the trade record has a gap, the daily review now says what mail came in during it. In the 12-02 gap 960.3g arrived that the addon never recorded, but the 246 mails taken in that window held no gold at all, …</div>
+<div class="ft">Proposed 3 Dec 06:19 · last step 3 Dec 09:29</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#31</span>
+<span>Research</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/31.html">Study (read only): gold replay of the learned estimate (HIST) in place of today&#x27;s estimate, prices and Flip Finder&#x27;s buy bar, by level band</a></div>
+<div class="bd">A read-only gold replay of the learned estimate from proposal 9. As the price-setting estimate it would lower prices about 10% from level 20 up, where higher prices still earn more, so it loses gold (about -148g at level 40 to …</div>
+<div class="ft">Proposed 3 Dec 06:19 · last step 3 Dec 09:57</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#30</span>
+<span>Research</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/30.html">Study (read only): the vendor rule with the flag the price file can carry, and what it adds on top of proposal 22&#x27;s stop at 4 failure days</a></div>
+<div class="bd">A read-only study for proposal 22: if pieces stop at 4 failed days, does a separate &#x27;vendor it now&#x27; flag still add gold? Yes: the 4-day stop misses 263 of the 365 pieces the vendor rule flags, and vendoring them adds about …</div>
+<div class="ft">Proposed 3 Dec 06:19 · last step 3 Dec 09:07</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#29</span>
+<span>Data</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/29.html">Fill the 358 placeholder items (&#x27;Item NNNN&#x27;, no level, quality or vendor price) in the items table from TSM&#x27;s own item cache, behind a switch</a></div>
+<div class="bd">624 items in the item table are placeholders with no name, level, quality or vendor price. The trading addon&#x27;s own item cache knows 358 of them (and matches our table on 7,442 of 7,444 names where both know an item), so filling …</div>
+<div class="ft">Proposed 3 Dec 04:10 · last step 3 Dec 21:17</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#28</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/28.html">Ledger: leave out the second buy row TSM writes for one won-auction mail whose first take failed on full bags (behind an off switch)</a></div>
+<div class="bd">When bags are full, the addon can record one won auction as two purchases. Leaving out these extra rows (852 rows, 604g of cost) cuts held stock from 4,573 to 3,741 pieces (3,140.6g to 2,552.1g at cost) and moves profit after …</div>
+<div class="ft">Proposed 3 Dec 03:42 · last step 3 Dec 21:16</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#27</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/27.html">The guildmate&#x27;s TSM-update.txt carries a group so TSM actually imports the changed Flip Sell (today it imports 0 operations), behind a switch</a></div>
+<div class="bd">Changes to the selling settings never reached the guildmate: his addon imported 0 operations from the update file (and stopped with an error), so his settings stayed old. Adding an empty group to the file makes the addon import …</div>
+<div class="ft">Proposed 2 Dec 20:59 · last step 3 Dec 21:13</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#26</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/26.html">Ledger: stop counting held suffix pieces no character has and that had no buy, listing end or sale for 7 days (behind an off switch)</a></div>
+<div class="bd">Stops counting the 334 held pieces (189g at cost) that no character has and nothing has happened to for 7 days, so held stock drops from 2,436g to 2,247g at cost and the buy addon stops counting phantom pieces; profit and sales …</div>
+<div class="ft">Proposed 2 Dec 20:30 · last step 3 Dec 21:16</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#25</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/25.html">Daily review: split the held stock check&#x27;s &#x27;not seen&#x27; into stock on its way and pieces silent for 7 days</a></div>
+<div class="bd">A report change: the held-stock check&#x27;s &#x27;not seen anywhere&#x27; count (1,622 pieces) mixed stock still on the move with stock gone quiet. Splitting it shows 1,288 were bought or moved in the last 7 days and only 334 (189g at cost) …</div>
+<div class="ft">Proposed 2 Dec 20:30 · last step 2 Dec 20:38</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#24</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/24.html">Ledger: the guildmate&#x27;s suffix sale rows of 2 or more count the copies the auction house saw sold (TSM writes some sales twice), behind a switch</a></div>
+<div class="bd">The guildmate&#x27;s addon sometimes writes one sale as two when the mail is retried. Market snapshots saw only 1 copy sold for 105 of his 162 sale rows of 2 or more, so cutting those rows to what was seen removes about 290g of …</div>
+<div class="ft">Proposed 2 Dec 20:12 · last step 3 Dec 21:16</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#23</span>
+<span>Trade ledger</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/23.html">Ledger: leave out rebuilt sales (11-25 gap) that later rows contradict, behind a switch</a></div>
+<div class="bd">On 11-25, 652 sales lost from the addon&#x27;s records were rebuilt from market snapshots. This leaves out the 18 rebuilt sales that later records prove wrong (the piece later expired or sold again), so profit reads 20.1g lower, 4 …</div>
+<div class="ft">Proposed 2 Dec 19:36 · last step 3 Dec 21:16</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#22</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/22.html">Stop posting a piece at 4 failure days and make vendoring it one click in TSM (both players)</a></div>
+<div class="bd">The owner&#x27;s own rule: once a piece has failed to sell on 4 different days, the posting addon stops listing it and vendoring it becomes one click. A 14 day replay found this about even in gold (-1.8g), with stopping at 5 or 6 …</div>
+<div class="ft">Proposed 2 Dec 18:22 · last step 3 Dec 21:18</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#21</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/21.html">Flip Finder does not buy the do-not-buy list (item + suffix that failed 4+ days), the owner&#x27;s exceptions allowed</a></div>
+<div class="bd">This puts the owner&#x27;s own rule into the buy addon: never buy an item and suffix that has failed to sell on 4 or more days (400 on the list), unless he allows it back. Over the last 14 days it would only have stopped 9 of 10,701 …</div>
+<div class="ft">Proposed 2 Dec 18:22 · last step 3 Dec 21:17</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#18</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/18.html">Daily review 3c: after a retrial, count only the pieces the rule picked since the newest trial start, and read the week before the first trial</a></div>
+<div class="bd">A report fix: after a trial is restarted, the daily review&#x27;s block for kept trials counted pieces from old rows and compared against the wrong week. Counting only the pieces picked since the newest start fixes the lists: the …</div>
+<div class="ft">Proposed 2 Dec 16:33 · last step 2 Dec 16:53</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#17</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/17.html">Daily review: held stock check, ledger&#x27;s held suffix pieces against what both TSM files see</a></div>
+<div class="bd">A report-only check in the daily review: of 2,377 held suffix pieces in the trade record, the two players&#x27; addon files see at most 1,304, so 1,073 (about 777g at cost) are not seen anywhere. Part is likely the guildmate&#x27;s …</div>
+<div class="ft">Proposed 2 Dec 16:18 · last step 2 Dec 16:29</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#14</span>
+<span>Research</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/14.html">Study (read only): the x0.90 first listing cap at level 40 to 49, measured over each piece&#x27;s whole life on the live test&#x27;s flat arms</a></div>
+<div class="bd">A read-only study asked whether listing level 40 to 49 pieces at 0.90 times the estimate (as proposal 5 does for level 50 to 60) would pay. Followed over each piece&#x27;s whole life, the cheaper price earned 4% to 31% less per …</div>
+<div class="ft">Proposed 2 Dec 06:24 · last step 2 Dec 09:15</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#13</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/13.html">Gap fix in pricing/own.py: own listings that ended inside a recorded ledger gap are left out, not counted as unsold</a></div>
+<div class="bd">On 11-25 the trade record lost about 19 hours of sale mail, so the owner&#x27;s listings that sold in that gap were missing while the ones that failed still counted, making pieces look harder to sell. Leaving out the 937 listings …</div>
+<div class="ft">Proposed 2 Dec 06:24 · last step 2 Dec 15:18</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#11</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/11.html">Daily review report: follow pieces from purchase, mark days whose sale mail is not in, weekly lost deposits over profit, before and after for kept …</a></div>
+<div class="bd">A report-only change to the daily review: it marks days whose sale mail is not opened yet (so a day like 12-01 is not misread as a drop), follows pieces from the day they were bought, and shows lost deposits over profit by …</div>
+<div class="ft">Proposed 2 Dec 06:24 · last step 2 Dec 09:06</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#10</span>
+<span>Alerts</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/10.html">Vendor floor monitor reads vendor prices per item + suffix (it sees 53 of 2,491 flipped pieces today)</a></div>
+<div class="bd">The hourly guard that warns when selling at the vendor-floor price costs more than 5% of flip profit only knew vendor prices for 53 of the 2,491 pieces flipped in a week, so it reported 0.0%. Reading vendor prices per item and …</div>
+<div class="ft">Proposed 2 Dec 03:38 · last step 2 Dec 15:24</div></div><div class="card" data-cat="live"><div class="h"><span class="badge b-live">✓ Switched on</span><span>#7</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/7.html">Live price test learns from the guildmate&#x27;s listings again (his load records come back with his sync)</a></div>
+<div class="bd">The live price test stopped learning on 11-26 because the guildmates do nearly all the posting and their listings were left out. The owner said yes (&#x27;needs to happen&#x27;) and it went live on 12-05 once Paul Magic&#x27;s game began …</div>
+<div class="ft">Proposed 1 Dec 21:25 · last step 2 Dec 15:18</div></div><div class="card" data-cat="rolled_back"><div class="h"><span class="badge b-back">↩ Trial ended: switched off</span><span>#67</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/67.html">Weight the 7-day pool of identical-stat sales by age (2-day half-life) in the estimate, split trial by item</a></div>
+<div class="bd">The estimate from sales of identical-stat pieces would give each sale half the weight every 2 days, because that cut the typical miss from 22.3% to 21.5% on the last week&#x27;s sales. In the trial on half the items the changed half …</div>
+<div class="ft">Proposed 5 Dec 05:06 · last step 9 Dec 21:51</div></div><div class="card" data-cat="rolled_back"><div class="h"><span class="badge b-back">↩ Trial ended: switched off</span><span>#33</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/33.html">Flip Finder&#x27;s buy bar also checks the learned estimate (HIST) at level 20 and up: buy at most 0.50 of the lower of the two estimates, split trial …</a></div>
+<div class="bd">On half of the items Flip Finder also checked the learned estimate before buying at level 20 and up, paying at most half of the lower of the two estimates. In the study the buys this check refuses earned about nothing. In the …</div>
+<div class="ft">Proposed 3 Dec 09:57 · last step 18 Dec 02:45</div></div><div class="card" data-cat="rolled_back"><div class="h"><span class="badge b-back">↩ Trial ended: switched off</span><span>#5</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/5.html">Lower first listing price for level 50 to 60 suffix greens (cap from a replay), behind a switch</a></div>
+<div class="bd">Level 50 to 60 greens would list at no more than 0.90 times the estimate, because on the live price test that price earned the most at these levels (5.01g per listing day against 3.48g). In the trial on half the items the …</div>
+<div class="ft">Proposed 1 Dec 21:07 · last step 9 Dec 15:36</div></div><div class="card" data-cat="rolled_back"><div class="h"><span class="badge b-back">↩ Trial ended: switched off</span><span>#3</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/3.html">Price run: pieces whose estimate is at least 4 x vendor get x1.60 of the estimate (the live test&#x27;s x1.60 price) instead of the pulled multiplier, …</a></div>
+<div class="bd">Dear pieces (estimate at least 4 times the vendor price) would list at 1.60 times the estimate instead of today&#x27;s smaller multiplier; on the live price test such pieces had netted about 11% more within 48 hours. In the trial on …</div>
+<div class="ft">Proposed 30 Nov 22:45 · last step 4 Dec 02:45</div></div><div class="card" data-cat="declined"><div class="h"><span class="badge b-no">✕ Declined by the owner</span><span>#141</span>
+<span>Game addons</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/141.html">Flip Finder 1.17.0: let its same stats limit start at 3 pieces (weapons 1) instead of 1, because second and third pieces brought about a quarter …</a></div>
+<div class="bd">On 12-09 you asked Flip Finder to never buy a second piece with the same stats while you hold one. Measured on 12 of your buying days, second and third pieces sold 82% and earned 0.91g for each gold spent, so a limit of 1 would …</div>
+<div class="ft">Proposed 12 Dec 06:27 · last step 12 Dec 18:50</div></div><div class="card" data-cat="declined"><div class="h"><span class="badge b-no">✕ Declined by the owner</span><span>#60</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/60.html">Price runs: a full run gives the run lock up while it scores, so the hourly price runs carry on, and a lock knows its owner (a frozen or ended …</a></div>
+<div class="bd">A full price run holds the run lock from start to end, so the hourly price runs skip while it scores. From 11-21 to 12-04, 59 of 319 hours had no hourly price run for that reason, and on 12-04 prices were not renewed for 15 …</div>
+<div class="ft">Proposed 4 Dec 20:06 · last step 5 Dec 12:05</div></div><div class="card" data-cat="declined"><div class="h"><span class="badge b-no">✕ Declined by the owner</span><span>#20</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/20.html">Net worth page: the guildmate&#x27;s lost deposits count at most the copies we held of each item + suffix (TSM over-counts expiries), behind a switch</a></div>
+<div class="bd">The net worth page counted every expired listing the guildmate&#x27;s addon recorded, but it records more expiries than copies existed (650 of his 2,481 rows were too high). Capping each row at the copies held would have cut his …</div>
+<div class="ft">Proposed 2 Dec 17:07 · last step 2 Dec 18:25</div></div><div class="card" data-cat="declined"><div class="h"><span class="badge b-no">✕ Declined by the owner</span><span>#15</span>
+<span>Alerts</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/15.html">Telegram: a failed reply to a tap (HTTP 400, answered too late) must not stop the poll or block later taps</a></div>
+<div class="bd">A phone-button fix: when the reply to a tap fails (as it did twice on 12-02), the check stops before saving its place, so the same tap is read again and later taps and messages wait. In a replay of that morning the fix read …</div>
+<div class="ft">Proposed 2 Dec 08:55 · last step 2 Dec 15:24</div></div><div class="card" data-cat="declined"><div class="h"><span class="badge b-no">✕ Declined by the owner</span><span>#2</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/2.html">Post every piece for 8 hours instead of 24, with the hold back, if an 8 hour deposit is under about half of a 24 hour one (check in game first)</a></div>
+<div class="bd">Posting every piece for 8 hours instead of 24 would cut lost deposits; a simulation on the guildmate&#x27;s postings put the gain at about +6.2% to +15.5% of net gold if an 8 hour deposit is a third of a 24 hour one, but only +2.0% …</div>
+<div class="ft">Proposed 30 Nov 17:02 · last step 1 Dec 21:07</div></div><div class="card" data-cat="declined"><div class="h"><span class="badge b-no">✕ Declined by the owner</span><span>#1</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/1.html">Flip Sell in TSM: do not post a piece while the cheapest copy sits under the minimum (hold back), first in the guildmate&#x27;s TSM</a></div>
+<div class="bd">Not posting a piece while a cheaper copy sat under the minimum price would have held back 300 to 445 of the guildmate&#x27;s 3,194 postings in a week. The 300 surely held ones sold only 27% of the time and netted just 3.7g after …</div>
+<div class="ft">Proposed 30 Nov 17:02 · last step 1 Dec 21:07</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#166</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/166.html">Price model: score the mean of the champion and the fast fit walk forward so the nightly&#x27;s rule can adopt it (three repeats held: +0.74% on 91,831 …</a></div>
+<div class="bd">Averaging the price model with its fast learning copy predicted sales 0.74% better, but priced with the price run&#x27;s own code on the 2,973 pieces in hand it changes only 186 prices (6%) and the expected gold by -0.10% to +0.07%. …</div>
+<div class="ft">Proposed 16 Dec 22:55 · last step 17 Dec 03:07</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#145</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/145.html">Morning review: the mail take line says how many failed listings the ledger counts beyond the expired mails that really came back</a></div>
+<div class="bd">When your bags are full, TSM notes a failed listing each time a mail is refused, so the trade ledger can count too many. On 12-12 it counted 661 failed listings where about 620 expired mails came, about 40 too many (6%, 22g of …</div>
+<div class="ft">Proposed 12 Dec 17:19 · last step 12 Dec 17:33</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#142</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/142.html">Live price test: work out the shares of the test prices by comparing them on the same day and for the same poster, not over all days together, …</a></div>
+<div class="bd">The price test deals its test prices by how well each has done since November, all days mixed together. A price that was dealt often in good days then looks better than it is: the dearest one reads 65% likely to be the best, …</div>
+<div class="ft">Proposed 12 Dec 09:55 · last step 12 Dec 10:06</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#138</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/138.html">Day counting keeps working with your own Flip Sell post cap ifgte(AHDBMinBid, 4, 2, 10): the stop at 4 failures counts days again, not listings, …</a></div>
+<div class="bd">Your game counts every failed listing since 12-09, not failure days, because Flip Sell&#x27;s post cap changed. This change would have brought day counting back with your own cap. Rejected, no gain is proven: in the only days the …</div>
+<div class="ft">Proposed 12 Dec 02:50 · last step 12 Dec 03:14</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#97</span>
+<span>Reports</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/97.html">Morning review: a high-value buying line by game load (largest session, any past 250g), so todo 1178 needs no hand checks</a></div>
+<div class="bd">A morning review line was to show Flip Finder&#x27;s high-value buys by game load, the way its 250g cap a load counts, and say when a load provably passed 250g. It was rejected after two independent reviews said no: in rare cases …</div>
+<div class="ft">Proposed 8 Dec 09:13 · last step 8 Dec 09:34</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#79</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/79.html">Price run&#x27;s own listing level factor read from both players&#x27; settled listings over a look back window chosen walk forward (3, 7, 14 days or all), …</a></div>
+<div class="bd">The price run&#x27;s level factor (how much faster real listings sell than the model says) would have been measured on both players&#x27; listings of the last 3 days instead of the owner&#x27;s whole history. It predicts the next day&#x27;s sales …</div>
+<div class="ft">Proposed 6 Dec 04:34 · last step 6 Dec 05:05</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#78</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/78.html">Champion promotions also need two guards: not worse on the owner&#x27;s own listings (0.3% slack) and a gain on test days after the idea was first …</a></div>
+<div class="bd">Two guards would have checked a new price model before it replaced the old one: not worse on the owner&#x27;s own listings, and still better on days after the idea was first tried. Replayed on what each scoring run saw, they would …</div>
+<div class="ft">Proposed 5 Dec 16:36 · last step 6 Dec 05:13</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#76</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/76.html">Full price run reuses each model&#x27;s score on an old test day when its inputs are unchanged (fingerprint), fits only the new day and changed models, …</a></div>
+<div class="bd">Reusing each price model&#x27;s score on an old test day would let the full price run fit only the new day, but today no fitted model&#x27;s old day score ever repeats (0% over the last 4 full runs), because model B&#x27;s first day folds …</div>
+<div class="ft">Proposed 5 Dec 06:23 · last step 6 Dec 06:22</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#65</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/65.html">Helper rounds stop chaining on approved proposals that only the guildmate or the owner can unblock</a></div>
+<div class="bd">Helper rounds start the next round at once while any proposal waits to be built or carried out, and approved proposals that only the guildmate can unblock kept those chains going. Stopping the chain for them would have skipped …</div>
+<div class="ft">Proposed 5 Dec 04:20 · last step 5 Dec 04:23</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#52</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/52.html">Proposal 38&#x27;s dead test over 3 or 7 days of sales, not the price file&#x27;s 24 hour count (replay first)</a></div>
+<div class="bd">Proposal 38 calls a piece dead when no equivalent piece sold in the last 24 hours. Counting sales of the exact item and suffix over 3 or 7 days instead found dead pieces worse: pieces at 0 on the 24 hour count still lost gold …</div>
+<div class="ft">Proposed 4 Dec 05:36 · last step 4 Dec 05:40</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#19</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/19.html">Pieces that failed 4+ times stop relisting at the same price every day (markdown, pause or vendor floor step; replay decides)</a></div>
+<div class="bd">Pieces that keep failing are relisted at the same price every day. Stopping them at their 4th failed day and sending them to the vendor-floor price would have given up 272.1g of sales to save 174.7g of deposits, an 81.8g loss …</div>
+<div class="ft">Proposed 2 Dec 16:52 · last step 2 Dec 17:06</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#16</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/16.html">Level 50+ suffix greens go to the vendor after 1 or 2 failed listings instead of being relisted (measured trial, split by item)</a></div>
+<div class="bd">Sending level 50+ pieces to the vendor after 1 failed listing would have saved 152.8g of deposits but given up 484.5g of sales: a 310.5g loss over 7.6 days. Waiting for 2 or 3 failures lost less but still lost, and the earlier …</div>
+<div class="ft">Proposed 2 Dec 15:22 · last step 2 Dec 15:40</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#12</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/12.html">Vendor rule: a piece the price run values at half its vendor price or less goes to the vendor instead of the auction house (re-measure on the …</a></div>
+<div class="bd">Sending a piece straight to the vendor when the price run values it at half its vendor price or less would have added about 130.1g over 4.7 days on the guildmate&#x27;s postings (about 15g to 18g a day steady), all from deposits …</div>
+<div class="ft">Proposed 2 Dec 06:24 · last step 3 Dec 06:20</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#9</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/9.html">Learned estimate: XGBoost on lookback windows, spread, sale rate, trend, supply and GearQuest rank, scored against today&#x27;s estimate</a></div>
+<div class="bd">A machine-learned estimate predicted sale prices better than today&#x27;s estimate (typical error 24.0% down to 20.3%), but no one showed it would earn more gold: no gold replay was run, and the learned versions tried inside the …</div>
+<div class="ft">Proposed 1 Dec 21:25 · last step 3 Dec 06:20</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#8</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/8.html">Optimiser counts holding time: gold per day the gold is tied up, not gold per listing</a></div>
+<div class="bd">Making the price run favour quicker sales (charging for the days gold is tied up) would barely change anything: gold per day held rose about 1% at most while gold per piece fell. Gold is also not what limits buying: since 11-22 …</div>
+<div class="ft">Proposed 1 Dec 21:25 · last step 2 Dec 02:49</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#6</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/6.html">Value GearQuest top 5 pieces higher (a factor on fair price and estimate per level band), behind a switch</a></div>
+<div class="bd">A study said GearQuest&#x27;s top 5 pieces sell 13% to 91% above the fair price, so pricing them higher looked worth it. But against the estimate the price run actually uses, the premium left is only 3% to 16%, and the price run …</div>
+<div class="ft">Proposed 1 Dec 21:23 · last step 2 Dec 03:06</div></div><div class="card" data-cat="rejected"><div class="h"><span class="badge b-no">✕ Rejected after testing</span><span>#4</span>
+<span>Buying</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/4.html">Flip Finder level weight off: stop ranking level 40 and up rows 1.3 times higher</a></div>
+<div class="bd">Turning off the extra ranking weight for level 40+ rows would have changed nothing: the owner sorts the buy list by profit, and the weight only decides which 2,000 rows are kept, while no scan found more than 35 deals. Level 50 …</div>
+<div class="ft">Proposed 1 Dec 21:07 · last step 2 Dec 01:50</div></div><div class="card" data-cat="withdrawn"><div class="h"><span class="badge b-no">– Withdrawn</span><span>#161</span>
+<span>Selling</span></div>
+<div class="ti"><a href="proposals/161.html">Relists: cap a relisted piece&#x27;s price at 1.5x the median sale of its item + suffix in 7 days (our own buys left out), not under 1.5x vendor</a></div>
+<div class="bd">The owner, 2026-12-15: &#x27;we need to work on the logic of how to price items that have expired more&#x27; (Lunar Wand of the Prophet relisted at 90.29g x4, 60.29g x2, 35.59g x2 while it sold at 29g and 46g; 8 deposits, ~17.9g, then the …</div>
+<div class="ft">Proposed 15 Dec 21:54 · last step 15 Dec 22:49</div></div><div class="card" data-cat="withdrawn"><div class="h"><span class="badge b-no">– Withdrawn</span><span>#63</span>
+<span>How we work</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/63.html">Learned estimate job skips a run when nothing it reads has changed since its last completed run (same snapshots, auctions, item stats and hourly …</a></div>
+<div class="bd">The learned estimate job rebuilt the inputs of about 346,000 sales after every push, about 190 seconds each time. Skipping a run whose inputs had not changed would have saved only 4 to 8 of 32 runs, so it was withdrawn for …</div>
+<div class="ft">Proposed 4 Dec 22:01 · last step 4 Dec 22:02</div></div><div class="card" data-cat="withdrawn"><div class="h"><span class="badge b-no">– Withdrawn</span><span>#44</span>
+<span>Pricing</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/44.html">Prices by level, one paired trial judged per post: the price test stops using x1.25 to x1.60 at level 40 and up; under level 40 the first price is …</a></div>
+<div class="bd">Prices by level: no dear test prices at level 40 and up, and a floor of 0.9 x the variant&#x27;s own median sale under level 40. Both reviewers of the quant interview found the level 40+ half not supported in gold, and the floor …</div>
+<div class="ft">Proposed 3 Dec 23:30 · last step 4 Dec 19:46</div></div><div class="card" data-cat="withdrawn"><div class="h"><span class="badge b-no">– Withdrawn</span><span>#37</span>
+<span>Selling</span><span title="Has charts">📊</span></div>
+<div class="ti"><a href="proposals/37.html">Relists posted for 8 hours, first listings kept at 24 hours (measured trial, split by base item)</a></div>
+<div class="bd">Pieces that had failed once would have been relisted for 8 hours at a third of the deposit, first listings staying at 24 hours, for about +45g a day by the model (+22 to +55g). It was withdrawn before any build because it meant …</div>
+<div class="ft">Proposed 3 Dec 21:19 · last step 3 Dec 22:29</div></div></div><details class="sec"><summary>Switches in force right now (50)</summary><p class="small muted">Each change reads an on/off switch. This is the live list.</p><table class="t"><thead><tr><th>Switch</th><th>State</th><th>Note</th></tr></thead><tbody><tr><td><code>B_DAY_CACHE</code></td><td>On</td><td>P49 switched on at the owner&#x27;s yes</td></tr><tr><td><code>B_FIRST_FOLD_LABEL</code></td><td>On</td><td>P80 switched on at the owner&#x27;s yes</td></tr><tr><td><code>CHAIN_FRESH_APPROVED</code></td><td>On</td><td>P92 switched on at the owner&#x27;s yes</td></tr><tr><td><code>CHANCE_REUSE</code></td><td>On</td><td>P50 switched on at the owner&#x27;s yes</td></tr><tr><td><code>DEAR_X160_TRIAL</code></td><td>Off</td><td>P3 rolled_back</td></tr><tr><td><code>DECLINED_FLAG</code></td><td>On</td><td>P42 switched on at the owner&#x27;s yes</td></tr><tr><td><code>DO_NOT_BUY_LIST</code></td><td>On</td><td>P21 switched on at the owner&#x27;s yes</td></tr><tr><td><code>EXITS_IN_TIME_ORDER</code></td><td>On</td><td></td></tr><tr><td><code>EXTRA_COPIES</code></td><td>On</td><td>P159 switched on at the owner&#x27;s yes</td></tr><tr><td><code>FAILED_TOOLTIP</code></td><td>On</td><td></td></tr><tr><td><code>FAIL_ACROSS_POSTERS</code></td><td>On</td><td></td></tr><tr><td><code>FALSE_GAPS_OUT</code></td><td>On</td><td>P139 switched on at the owner&#x27;s yes</td></tr><tr><td><code>FAST_VALIDATE</code></td><td>On</td><td>P40 switched on at the owner&#x27;s yes</td></tr><tr><td><code>FAST_VALIDATE_MEDIANS</code></td><td>On</td><td>P57 switched on at the owner&#x27;s yes</td></tr><tr><td><code>GEAR_TOOLTIP</code></td><td>On</td><td></td></tr><tr><td><code>GENTLE_FOLLOWS_GOVERNOR</code></td><td>On</td><td>P103 switched on at the owner&#x27;s yes</td></tr><tr><td><code>GM_VENDOR_SALES</code></td><td>On</td><td>P70 switched on at the owner&#x27;s yes</td></tr><tr><td><code>HIST_BUY_CHECK</code></td><td>Off</td><td>P33 rolled_back</td></tr><tr><td><code>HIST_NEW_ROWS_ONLY</code></td><td>On</td><td>P64 switched on at the owner&#x27;s yes</td></tr><tr><td><code>HOURLY_LREF_SKIP</code></td><td>On</td><td>P48 switched on at the owner&#x27;s yes</td></tr><tr><td><code>INDEX_NONE_GUARD</code></td><td>On</td><td>P101 switched on at the owner&#x27;s yes</td></tr><tr><td><code>INDEX_RETRY_HOUSE</code></td><td>On</td><td>P100 switched on at the owner&#x27;s yes</td></tr><tr><td><code>KEEP_GM_LOGS</code></td><td>On</td><td>P71 switched on at the owner&#x27;s yes</td></tr><tr><td><code>LEVEL50_CAP090_TRIAL</code></td><td>Off</td><td>P5 rolled_back</td></tr><tr><td><code>LIVE_SKIP_VENDOR_POSTS</code></td><td>On</td><td>P93 switched on at the owner&#x27;s yes</td></tr><tr><td><code>LOCK_OWNER_ONLY</code></td><td>On</td><td>P74 switched on at the owner&#x27;s yes</td></tr><tr><td><code>LOW_GATE_MERGED</code></td><td>On</td><td>P88 switched on at the owner&#x27;s yes</td></tr><tr><td><code>NETWORTH_LEDGER_SALES</code></td><td>On</td><td>P58 switched on at the owner&#x27;s yes</td></tr><tr><td><code>NEUTRAL_INDEX_GUARD</code></td><td>On</td><td>P102 switched on at the owner&#x27;s yes</td></tr><tr><td><code>OWN_CORR_SKIP_VENDOR_POSTS</code></td><td>On</td><td>P119 switched on at the owner&#x27;s yes</td></tr><tr><td><code>OWN_GAP_CENSOR</code></td><td>On</td><td>P13 switched on at the owner&#x27;s yes</td></tr><tr><td><code>OWN_SCORE_SHIFT</code></td><td>On</td><td>P140 switched on at the owner&#x27;s yes</td></tr><tr><td><code>PAID_TOOLTIP</code></td><td>On</td><td>switched on at the owner&#x27;s yes: what each piece cost and the deposits lost on it, in Flip Finder 1.16.0 tooltips (display only)</td></tr><tr><td><code>POOL_AGE_WEIGHT</code></td><td>Off</td><td>P67 rolled_back</td></tr><tr><td><code>RECENT_SALES_RELIST</code></td><td>On</td><td></td></tr><tr><td><code>RELIST_STEP_DOWN</code></td><td>On</td><td></td></tr><tr><td><code>REVIEW_LOWLIVE_STEP</code></td><td>On</td><td>P91 switched on at the owner&#x27;s yes</td></tr><tr><td><code>ROUND_CLAIM_STALE</code></td><td>On</td><td>P34 switched on at the owner&#x27;s yes</td></tr><tr><td><code>SCAN_ALIVE_ONLY</code></td><td>On</td><td>P87 switched on at the owner&#x27;s yes</td></tr><tr><td><code>SCORING_KEEP_DAYS</code></td><td>On</td><td>P95 switched on at the owner&#x27;s yes</td></tr><tr><td><code>SCORING_STOP_ON_RETURN</code></td><td>On</td><td>P54 switched on at the owner&#x27;s yes</td></tr><tr><td><code>SCORING_WAIT_AT_START</code></td><td>On</td><td>P55 switched on at the owner&#x27;s yes</td></tr><tr><td><code>SEEN_CUT_ALL_PLAYERS</code></td><td>On</td><td>P82 switched on at the owner&#x27;s yes</td></tr><tr><td><code>SINGLE_PIECES_CLAIM_ONCE</code></td><td>On</td><td>P69 switched on at the owner&#x27;s yes</td></tr><tr><td><code>TRACE_SQL_FILTER</code></td><td>On</td><td>P51 switched on at the owner&#x27;s yes</td></tr><tr><td><code>TRADEGOODS_ROWID_FLOOR</code></td><td>On</td><td>P85 switched on at the owner&#x27;s yes</td></tr><tr><td><code>TRIAL_EVIDENCE_GATE</code></td><td>On</td><td>P77 switched on at the owner&#x27;s yes</td></tr><tr><td><code>VALIDATE_EVERY_6H</code></td><td>On</td><td>P53 switched on at the owner&#x27;s yes</td></tr><tr><td><code>WEAPON_DEPOSIT_SKIP</code></td><td>On</td><td>P39 switched on at the owner&#x27;s yes</td></tr><tr><td><code>WEAPON_LINE_042</code></td><td>On</td><td>P43 switched on at the owner&#x27;s yes</td></tr></tbody></table></details>
+</div><footer>Built 18 Dec 03:41 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="wiki.js?1797583278"></script></body></html>

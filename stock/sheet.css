@@ -1,0 +1,141 @@
+/* Gold Wiki, Stock page: the sheet (ah_wiki_stock.py copies this file to stock/sheet.css). Wiki tokens from wiki.css. */
+.page:has(#sk-app){max-width:1680px}
+.sk-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:8px 0 12px}
+.sk-tabs button{font:inherit;font-size:14.5px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:7px 15px;cursor:pointer;color:var(--text2)}
+.sk-tabs button:hover{color:var(--text)}
+.sk-tabs button.on{border-bottom-color:var(--s1);color:var(--text);font-weight:600}
+.sk-panel[hidden]{display:none}
+.sk-mut{color:var(--text3);font-size:12px}
+.sk-na{font-size:12.5px;color:var(--text3);font-style:italic;padding:3px 0}
+.sk-empty{padding:18px;color:var(--text3)}
+.sk-link{font:inherit;font-size:12.5px;background:none;border:0;color:var(--link);cursor:pointer;padding:0 0 0 8px}
+/* person marks: the colour is never alone, the name is always beside it */
+.sk-pk{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none;margin-right:6px;vertical-align:baseline}
+.sk-c0{background:#257de0}.sk-c1{background:#f47230}.sk-c2{background:#00b894}.sk-c3{background:#9aa0a8}.sk-cn{background:#fff;border:1.5px dashed #9aa0a8}
+/* people */
+.sk-ppl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sk-pp{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:4px 11px;font:inherit;font-size:12.5px;color:var(--text2);cursor:pointer;text-align:left;line-height:1.35}
+.sk-pp b{color:var(--text);font-size:13.5px;font-weight:600}
+.sk-pp:hover{border-color:#84b9f3}.sk-pp.on{border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1);background:#f3f8fe}
+/* the work area: box, quick filters and sheet fill the window */
+.sk-work{height:calc(100vh - 70px);min-height:560px;display:flex;flex-direction:column;gap:7px;scroll-margin-top:64px}
+.sk-dbox{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:7px 11px 8px;flex:none}
+.sk-dbox .dh{display:flex;align-items:center;gap:9px;min-width:0}
+.sk-dbox .dh img.big,.sk-dbox .dh .sk-noic.big{width:30px;height:30px;border-radius:5px;border:1px solid #3c3f47;flex:none}
+.sk-dbox .dh .nm{font-size:16px;font-weight:600;white-space:nowrap}
+.sk-dbox .dh .meta{font-size:12.5px;color:var(--text2);white-space:nowrap}
+.sk-dbox .dh .how{font-size:12px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.sk-dbox .stats{display:flex;margin:6px 0 3px;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.sk-dbox .st{flex:1 1 0;min-width:84px;padding:3px 9px;border-left:1px solid var(--line2)}
+.sk-dbox .st:first-child{border-left:0}
+.sk-dbox .st .k{font-size:11px;color:var(--text2);white-space:nowrap}
+.sk-dbox .st .v{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-dbox .st .s{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-dbox .pl{font-size:12px;color:var(--text2);margin:0 0 3px;line-height:1.4}
+.sk-dbox .viz2{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.sk-dbox h3{font:600 12px Roboto,"Segoe UI",sans-serif;margin:2px 0 1px;color:var(--text2);display:flex;gap:10px;align-items:center}
+.sk-dbox h3 .lg{font-weight:400;display:inline-flex;gap:4px;align-items:center}
+.sk-dbox .tabs4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.sk-dbox .tabs4 .sc{max-height:92px;overflow:auto;border-top:1px solid var(--line2)}
+svg.sk-viz{display:block}
+svg.sk-viz text{font:10px Roboto,"Segoe UI",sans-serif;fill:#666}
+svg.sk-viz .lane{font-size:10.5px;fill:#191919}
+table.sk-mini{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+table.sk-mini td{border-bottom:1px solid var(--line2);padding:2px 5px;white-space:nowrap}
+table.sk-mini .r{text-align:right}
+/* quick filters */
+.sk-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;flex:none}
+.sk-bar .lbl{color:var(--text2);margin-right:2px}
+.sk-qf{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:2px 10px;cursor:pointer;color:var(--text)}
+.sk-qf:hover{border-color:#84b9f3}.sk-qf.on{background:var(--s1);border-color:var(--s1);color:#fff}
+.sk-bar .count{margin-left:auto;color:var(--text2)}
+/* the spreadsheet (rows drawn as they scroll into view) */
+.sk-gwrap{flex:1;min-height:200px;overflow:auto;background:#fff;border:1px solid #cfd4da;border-radius:6px;outline:none}
+.sk-gwrap:focus{border-color:#84b9f3}
+.sk-dep .sk-gwrap{height:520px;flex:none}
+table.sk-xl{border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums;table-layout:fixed}
+table.sk-xl th,table.sk-xl td{border-right:1px solid #e3e6ea;border-bottom:1px solid #e3e6ea;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.sk-xl tbody tr:not(.sk-sp){height:26px}
+table.sk-xl tr.sk-sp td{padding:0;border:0}
+table.sk-xl thead th{position:sticky;top:0;z-index:3;background:#f3f4f6;font-weight:600;color:#3d4249;text-align:left;font-size:12px;padding:0;border-bottom:1px solid #cfd4da}
+table.sk-xl thead th .hd{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 7px}
+table.sk-xl thead th .hd span{flex:1;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+table.sk-xl thead th.r .hd span{text-align:right}
+table.sk-xl thead th.fon{background:#e6f0fc}
+table.sk-xl .fb{width:18px;height:18px;border:1px solid #c2c7ce;border-radius:3px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#5c6168;flex:none}
+table.sk-xl .fb:hover{border-color:#6aabf1}table.sk-xl .fb svg{width:10px;height:10px}
+table.sk-xl th.fon .fb{border-color:var(--s1);color:var(--s1)}
+table.sk-xl td.rn,table.sk-xl th.rn{position:sticky;left:0;z-index:2;background:#f3f4f6;color:#8a9099;text-align:right}
+table.sk-xl th.rn{z-index:4}
+table.sk-xl td.it,table.sk-xl th.it{position:sticky;left:46px;z-index:2;background:#fff}
+table.sk-xl th.it{z-index:4;background:#f3f4f6}
+table.sk-xl td.r{text-align:right}
+table.sk-xl tbody tr{cursor:pointer}
+table.sk-xl tbody tr:hover td{background:#f6faff}
+table.sk-xl tbody tr.sel td{background:#dcebfd}
+table.sk-xl tbody tr.sel td.rn{background:#b6d5f8;color:#191919}
+.sk-item{display:inline-flex;align-items:center;gap:6px;max-width:100%;vertical-align:middle}
+.sk-item img,.sk-item .sk-noic{width:18px;height:18px;border-radius:3px;border:1px solid #3c3f47;flex:none}
+.sk-noic{display:inline-block;background:#e9ebee}
+.sk-it{color:#127c00;font-weight:500;cursor:help;border-bottom:1px dotted #8c959f;overflow:hidden;text-overflow:ellipsis}
+.sk-it.q3{color:#0058b8}.sk-it.q4{color:#7d2bc0}.sk-it.q1{color:#191919}.sk-it.q0{color:#6b6f75}
+.sk-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border-radius:9px;padding:0 7px;border:1px solid var(--line);background:#fafbfc;color:var(--text2);line-height:18px}
+.sk-pill.sold{border-color:#bfe3c5;background:#effaf1;color:var(--good-t)}
+.sk-pill.ah{border-color:#b6d5f8;background:#eef5fe;color:#1757ac}
+.sk-pill.unk{border-style:dashed}
+/* the filter menu (like Excel's AutoFilter) */
+.sk-fmenu{position:fixed;z-index:70;display:none;width:280px;background:#fff;border:1px solid #c2c7ce;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:13px;padding:6px 0}
+.sk-fmenu .mi{display:flex;gap:8px;align-items:center;padding:5px 12px;cursor:pointer}
+.sk-fmenu .mi:hover{background:#eef5fe}
+.sk-fmenu .sep{height:1px;background:var(--line);margin:5px 0}
+.sk-fmenu .pad{padding:3px 12px}
+.sk-fmenu input[type=search],.sk-fmenu input[type=number]{font:inherit;font-size:12.5px;border:1px solid #c2c7ce;border-radius:4px;padding:3px 6px;width:100%}
+.sk-fmenu .rng{display:flex;gap:6px;align-items:center}
+.sk-fmenu .rng input{width:90px}
+.sk-fmenu .lst{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:4px;margin:4px 12px;padding:3px 0}
+.sk-fmenu .lst label{display:flex;gap:6px;align-items:center;padding:1px 8px;cursor:pointer;white-space:nowrap}
+.sk-fmenu .lst label:hover{background:#f3f8fe}
+.sk-fmenu .lst .c{margin-left:auto;color:var(--text3);font-size:11.5px;padding-left:8px}
+.sk-fmenu .lst .more{font-size:11.5px;color:var(--text3);padding:3px 8px}
+.sk-fmenu .btns{display:flex;gap:6px;justify-content:flex-end;padding:6px 12px 2px}
+.sk-fmenu button.b{font:inherit;font-size:12.5px;border:1px solid #c2c7ce;background:#fff;border-radius:4px;padding:3px 12px;cursor:pointer}
+.sk-fmenu button.b.pri{background:var(--s1);border-color:var(--s1);color:#fff}
+.sk-fmenu .clr{color:var(--link)}
+.sk-fmenu .dis{color:var(--text3);pointer-events:none}
+/* posts per day (small multiples) */
+.sk-posts{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 10px}
+.sk-pm{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px 4px}
+.sk-pm .t{font-size:13.5px;font-weight:600;margin-bottom:2px}
+.sk-pm .t .sk-mut{font-weight:400}
+.sk-lg{display:flex;gap:14px;font-size:12.5px;color:var(--text2);margin:2px 0 6px}
+.sk-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+/* deposits */
+.sk-dep .chart{margin:10px 0}
+/* chart hover */
+#sk-vt{position:fixed;z-index:60;display:none;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:5px 8px;font-size:12px;line-height:1.4;max-width:340px}
+#sk-vt b{font-size:12.5px}
+/* the in-game style tooltip: the item part from ah_tooltips, the price part like Flip Finder's guild tooltip */
+#sk-tt{position:fixed;z-index:80;display:none;pointer-events:none;max-width:440px;font:13px/1.35 Verdana,"Segoe UI",Arial,sans-serif;color:#fff}
+#sk-tt .wrap{display:flex;gap:6px;align-items:flex-start}
+#sk-tt .ic{width:40px;height:40px;border:1px solid #444;border-radius:4px}
+#sk-tt .body{background:rgba(7,12,33,.96);border:1px solid #6b6f80;border-radius:4px;padding:6px 9px;box-shadow:0 2px 8px rgba(0,0,0,.45);min-width:340px}
+#sk-tt table{border-collapse:collapse;width:100%}
+#sk-tt td,#sk-tt th{padding:0;font-weight:normal;text-align:left;vertical-align:top;border:0;background:none;color:#fff}
+#sk-tt th{text-align:right;padding-left:12px}
+#sk-tt b{font-weight:bold;font-size:14px}
+#sk-tt .q{color:#ffd100}#sk-tt .q0{color:#9d9d9d}#sk-tt .q1{color:#fff}#sk-tt .q2{color:#1eff00}#sk-tt .q3{color:#0070dd}#sk-tt .q4{color:#a335ee}#sk-tt .q5{color:#ff8000}
+#sk-tt .whtt-sellprice{color:#fff}
+#sk-tt .moneygold:after{content:'g';color:#ffd100;margin-left:1px}#sk-tt .moneysilver:after{content:'s';color:#c0c0c0;margin-left:1px}#sk-tt .moneycopper:after{content:'c';color:#b87333;margin-left:1px}
+#sk-tt small.src{color:#8c959f;font-size:11px}
+#sk-tt .gap{height:8px}
+#sk-tt .dl{display:flex;justify-content:space-between;gap:14px}
+#sk-tt .dl .l{color:#bfd9e6;white-space:nowrap}#sk-tt .dn{color:#8b9196;font-size:11.5px;margin:-1px 0 1px}#sk-tt .dl .n{color:#8b9196}#sk-tt .dl .v{color:#fff;text-align:right;white-space:nowrap}
+#sk-tt .gold{color:#ffd100}#sk-tt .dim{color:#9d9d9d}#sk-tt .warn{color:#ff9933}
+#sk-tt .up{color:#3ccf55}#sk-tt .down{color:#ff6b6b}
+#sk-tt .head{display:flex;justify-content:space-between;gap:10px;font-size:12px;white-space:nowrap}
+#sk-tt .chartrow{display:flex;gap:8px;margin:2px 0 4px}
+#sk-tt .recent{font-size:11.5px;line-height:1.38;min-width:96px}
+#sk-tt .recent div{display:flex;justify-content:space-between;gap:8px}
+#sk-tt .sec{border-top:1px solid #3b4058;margin-top:7px;padding-top:6px}
+#sk-tt .sec .t{color:#ffd100;font-size:12px;margin-bottom:2px}
+@media (max-width:900px){.sk-dbox .viz2,.sk-dbox .tabs4{grid-template-columns:1fr}.sk-work{height:auto}.sk-gwrap{height:70vh;flex:none}}

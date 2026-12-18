@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Morning review: the TSM fix line says whether the game has loaded TSM without the fixes yet – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797583278">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1797583278">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">65</span></a><a href="../proposals.html">Proposals and tests<span class="n hot">16 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">3,132</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html" class=on>Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../studies.html">Studies</a></div><h1>Morning review: the TSM fix line says whether the game has loaded TSM without the fixes yet</h1><p class="sub">Study of 15 Dec 2026</p>
+<div class="md"><h3>Morning review: the TSM fix line says whether the game has loaded TSM without the fixes yet</h3>
+<p>Daily data review 2026-12-15. Area report, risk low (research/daily_review/review_data.py and its test only).</p>
+<h4>What the line says today</h4>
+<p><code>out/2026-12-15.md</code>, Data health:</p>
+<p>&gt; Local TSM fixes in Mail.lua: Open All fix MISSING (a TSM update removed it: reapply, see CHANGELOG), one record per &gt; mail fix MISSING (a TSM update removed it: reapply with python tsm_fix_repeat_takes.py in an interactive session, then &gt; /reload).</p>
+<p>Yesterday&#x27;s review read &quot;both TSM fixes present&quot;. TSM updated itself to v4.15.13 at 12-14 11:04:32 (its .toc and the new Mail.lua carry that time).</p>
+<h4>What the line does not say, and why it matters</h4>
+<p>Whether the game is already running the TSM without the fixes. That decides how urgent the reapply is:</p>
+<ul><li>Not loaded yet: nothing has gone wrong. Reapply BEFORE the next login or /reload, and nothing is lost.</li><li>Loaded: every refused or repeated mail take since that load can write a second TSM record (the 11-23 loop wrote 25 to 55 expiries for one listing; on 12-03 199 of 895 buy rows were second rows), and an auction mail without an item stops Open All. Then the ledger needs a look.</li></ul>
+<p>Today it took a hand search to tell (<code>scratch/look_1215_tsm_loads.py</code>, output beside it): TSM writes an analytics line for every load in the saved TradeSkillMaster_AppHelper.lua, <code>[&quot;AC&quot;,&quot;&lt;version&gt;&quot;,&lt;ms&gt;,&lt;session start&gt;,&lt;n&gt;,&quot;ADDON_INITIALIZE&quot;,...]</code>. The newest is 12-13 22:35:09 with v4.15.12 (101 loads on record). The game saved last at 12-14 19:39:44, so the session that ran over the update (12-13 22:35 to 12-14 19:39) ran the fixed 4.15.12 all along, and 4.15.13 has never been loaded. The next login is the first one without the fixes, and the next login is what proposals 152 (Flip Finder 1.17.2 in 1.17.3) and Flip Finder 1.18.0 are waiting for, so it is likely to come soon.</p>
+<h4>The change</h4>
+<p>In the Data health line on the TSM fixes, when a fix is missing: read the newest ADDON_INITIALIZE line of the saved TradeSkillMaster_AppHelper.lua (version and time) and the installed .toc version and time, and say one of:</p>
+<ul><li>&quot;TSM &lt;new&gt; is installed since &lt;time&gt; but the game last loaded &lt;old&gt; at &lt;time&gt; (with the fixes): reapply before your next login or /reload, nothing lost yet.&quot;</li><li>&quot;The game has run TSM &lt;new&gt; without the fix since &lt;time&gt;: repeat records possible from then, look at the ledger&#x27;s failed listings and second buy rows of those sessions.&quot;</li><li>Or &quot;could not tell&quot; when the file has no such line.</li></ul>
+<p>One test with a small AppHelper text for each case.</p>
+<h4>Size of the effect</h4>
+<p>No gold directly. It turns a warning into a deadline. The one record per mail fix mattered: SPLIT_DOUBLE_BUYS had to take out 1,051 second buy rows (766g) after the fact on 12-03, and repeat expiries made lost deposits read too high.</p>
+<h4>What could go wrong</h4>
+<p>TSM could change the analytics format (the line then says &quot;could not tell&quot;, as today&#x27;s hand search would have). The file is written only when the game saves, so a load in a session still running is not seen until it ends: the line must say &quot;as of the save of &lt;time&gt;&quot;.</p></div>
+</div><footer>Built 18 Dec 03:41 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1797583278"></script></body></html>
