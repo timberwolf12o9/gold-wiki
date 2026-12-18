@@ -1,7 +1,7 @@
 /* Gold Wiki, Sales by player page (ah_wiki_sales.py copies this file to sales/sales.js).
    One tab per player. A player's rows load on first open from sales/<player>.js (SALES_DATA(slug, {n, s, x})):
      s (sales):           [time, item, pieces, each after the cut, sale after the cut, we paid, profit, bought at,
-                           failed listings before it sold, 1 = rebuilt]
+                           failed listings before it sold, 1 = rebuilt, 2 = from the mail log]
      x (failed listings): [time, item, listings, deposit each, deposit lost]
    Money in copper; times in seconds on the owner's PC clock (shown as written, the same days as the by-day table). */
 (function () {
@@ -41,7 +41,7 @@
   const COLS = {
     s: [
       { h: 'Sold at', k: r => r[0], f: r => when(r[0]), csv: r => when(r[0]) },
-      { h: 'Item', k: (r, n) => n[r[1]], f: (r, n) => esc(n[r[1]]) + (r[9] ? '<span class="sl-tag" title="TSM missed this sale (a gap in its records); it was rebuilt from the gold that came in and the auction house snapshots">rebuilt</span>' : ''), cls: 'it', csv: (r, n) => n[r[1]] },
+      { h: 'Item', k: (r, n) => n[r[1]], f: (r, n) => esc(n[r[1]]) + (r[9] === 2 ? '<span class="sl-tag" title="TSM missed this sale; it was taken from the sale mail the price addon logged">from the mail</span>' : r[9] ? '<span class="sl-tag" title="TSM missed this sale (a gap in its records); it was rebuilt from the gold that came in and the auction house snapshots">rebuilt</span>' : ''), cls: 'it', csv: (r, n) => n[r[1]] },
       { h: 'Pieces', k: r => r[2], f: r => n0(r[2]), r: 1, sum: 2, csv: r => r[2] },
       { h: 'Each, after the 5% cut', k: r => r[3], f: r => g(r[3]), r: 1, csv: r => gcsv(r[3]) },
       { h: 'Sale after the cut', k: r => r[4], f: r => g(r[4]), r: 1, sum: 4, money: 1, csv: r => gcsv(r[4]) },
@@ -49,7 +49,7 @@
       { h: 'Profit', k: r => r[6], f: r => `<span class="${r[6] < 0 ? 'sl-neg' : ''}">${g(r[6])}</span>`, r: 1, sum: 6, money: 1, csv: r => gcsv(r[6]) },
       { h: 'Failed first', k: r => r[8], f: r => r[8] ? n0(r[8]) : '', r: 1, csv: r => r[8], t: 'Failed listings of this piece before it sold' },
       { h: 'We bought it', k: r => r[7], f: r => when(r[7]), csv: r => when(r[7]) },
-      { h: 'Rebuilt', hide: 1, csv: r => r[9] ? 'yes' : '' },
+      { h: 'Rebuilt', hide: 1, csv: r => r[9] === 2 ? 'from the mail' : r[9] ? 'yes' : '' },
     ],
     x: [
       { h: 'Ended at', k: r => r[0], f: r => when(r[0]), csv: r => when(r[0]) },
