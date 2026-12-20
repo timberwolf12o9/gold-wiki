@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 189: Morning review: a Data health line says whether the 0.6x buying limit (proposal 188) is in the price file, was loaded by the game, and was kept by … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797727680">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1797727680">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">73</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">17 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">1,463</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 189: Morning review: a Data health line says whether the 0.6x buying limit (proposal 188) is in the price file, was loaded by the game, and was kept by …</h1>
+<div class="infobox"><div class="ib-t">Proposal 189</div><table>
+<tr><th>Status</th><td><span class="badge b-work">⚒ Being built</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>19 Dec 19:39<br><span class="small muted">by a helper round</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>2</td></tr></table></div><p class="lead">Round 19:36, 2026-12-19.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>If the new buying limit broke, nobody would be told</h3>
+<p>Round 19:36, 2026-12-19. Read only.</p>
+<h4>What was found</h4>
+<p>Proposal 188 (Flip Finder buys nothing above 0.6x what other players got) went on for every item at 19:36 on 2026-12-19. There are no trials any more, so nothing judges it afterwards.</p>
+<ul><li>The limit is written into the price file once an hour by <code>ah_others_cap.apply()</code>. On purpose it never stops the price file: when it fails, the file is written without limits and Flip Finder buys as it did before.</li><li>Its own text says such a failure shows in the push log. It does not. <code>ah_addon_export.py</code> only prints &quot;hook failed, NOTHING limited&quot; and the hourly push runs without a window, so the print goes nowhere. The push line reads &quot;push: Flip Finder data ok&quot; either way, because it shows three numbers and none of them is about the limit.</li><li>The words of that print are in no log file of <code>data</code> or <code>data/pm</code>.</li><li>The morning review counts the rows a scan refused &quot;over the buy limit&quot;, but only while pass lines are still in the saved log, and it does not say that a limit which should be there is missing.</li></ul>
+<p>By the replay of 188 the limit keeps about 25% of the gold spent on suffix pieces out of purchases that earned nothing.</p>
+<h4>What to add (report only, risk low)</h4>
+<p>One line in the morning review&#x27;s Data health section while the limit is on:</p>
+<ol><li>Does the newest price file carry the limits, and how many?</li><li>Did the game&#x27;s newest load read them?</li><li>Of the purchases of the last 24 hours, was any above the limit in the very price file it was made with? Each purchase record carries the stamp of its price file, and every price file is kept in <code>data/export_archive</code>.</li></ol>
+<p>It says &quot;To look at&quot; when a file made after the switch went on has no limits, or when a purchase was above its limit.</p></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">19 Dec 19:39</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">19 Dec 19:39</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small">claimed</span></span></li></ul>
+<div class="pager"><a href="188.html">‹ Proposal 188</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 19 Dec 19:48 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1797727680"></script></body></html>
