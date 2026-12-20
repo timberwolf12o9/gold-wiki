@@ -133,10 +133,11 @@
     pts.forEach(p => { s += `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="2.6" fill="#338ced" stroke="rgb(7,12,33)"/>`; });
     return s + '</svg>';
   }
+  const valRange = k => k.lo === k.hi ? '' : `${g(k.lo)} to ${g(k.hi)}`;     // no range where the cheaper sales count (proposal 190)
   function tooltip(K, r) {
     const k = kdet(K);
     let h = ((SH.t[K.shard] || {})[K.ks] || `<b class="q${K.q}">${esc(K.full)}</b>`) + '<div class="gap"></div>';
-    h += k.est ? dl('Value', `<span class="gold">${coins(k.est)}</span>`, `${g(k.lo)} to ${g(k.hi)}`) : dl('Value', 'not priced', 'not in the price file');
+    h += k.est ? dl('Value', `<span class="gold">${coins(k.est)}</span>`, valRange(k)) : dl('Value', 'not priced', 'not in the price file');
     if (r && r.held && r.ch != null) h += dl('Sale chance 24 H', pct(r.ch), 'listed at ' + g(r.post));
     const a24 = avg24(k);
     h += `<div class="gap"></div><div class="head"><span class="dim">7 days, identical stats</span><span><span class="gold">Recent sales</span> (${a24 ? 'avg ' + g(a24) + ', 24h' : 'none in 24h'})</span></div>`;
@@ -150,7 +151,8 @@
     }
     h += dl('Vendor', coins(K.vendor));
     h += '<div class="dn">Disenchant: not available yet</div>';
-    if (k.basis && /formula/.test(k.basis)) h += '<div class="dim">Value from the stat formula (few or no sales of identical pieces)</div>';
+    if (k.basis && /cheaper sales/.test(k.basis)) h += '<div class="dim">Value counts its cheaper sales too</div>';
+    else if (k.basis && /formula/.test(k.basis)) h += '<div class="dim">Value from the stat formula (few or no sales of identical pieces)</div>';
     else if (k.sup > 0 && k.sup < 5) h += `<div class="warn">Value based on only ${k.sup} sale${k.sup === 1 ? '' : 's'}</div>`;
     h += '<div class="sec"><div class="t">Trade ledger</div>';
     if (r) {
@@ -556,7 +558,7 @@
     h += '<div class="stats">' +
       st(r.exit ? 'Held until sold' : 'Held', heldTxt(r), 'bought ' + day(r.b)) +
       st('Paid', g(r.paid), 'piece ' + esc(r.id)) +
-      st('Value now', r.val == null ? '–' : g(r.val), loaded && k.est ? `${g(k.lo)} to ${g(k.hi)}, ${esc(k.basis)}` : '') +
+      st('Value now', r.val == null ? '–' : g(r.val), loaded && k.est ? [valRange(k), esc(k.basis)].filter(Boolean).join(', ') : '') +
       (r.exit ? st(r.st === 'Sold' ? 'Sold for' : 'Vendored for', g(r.out), (r.st === 'Sold' ? 'after the 5% cut, ' : '') + day(r.end)) + st('Profit', signed(r.ap), 'after cut, cost and deposits')
         : st('Sale chance 24 H', r.ch == null ? '–' : pct(r.ch), r.post ? 'listed at ' + g(r.post) : '') + st('Expected profit', r.ep == null ? '–' : signed(r.ep), `listed daily up to ${D.relists} days`)) +
       st('Listed', r.lst ? r.lst + 'x' : 'not yet', pp.length ? 'last at ' + g(pp[0][0]) : '') +
