@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 191: Morning review: a mail split that only waits for the next load no longer freezes the tables, and the review says when a guildmate&#x27;s share is … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797731180">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1797731180">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">74</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">17 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">1,461</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 191: Morning review: a mail split that only waits for the next load no longer freezes the tables, and the review says when a guildmate&#x27;s share is …</h1>
+<div class="infobox"><div class="ib-t">Proposal 191</div><table>
+<tr><th>Status</th><td><span class="badge b-work">⚒ Being built</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>19 Dec 20:35<br><span class="small muted">by a helper round</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>2</td></tr></table></div><p class="lead">Round 20:30, 2026-12-19.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>A quarter of the greens is about to go to a place nobody posts from</h3>
+<p>Round 20:30, 2026-12-19. Read only, from the game&#x27;s saves of 17:51 and 18:58.</p>
+<h4>What was found</h4>
+<ul><li>Between the two saves the mail split was changed in game. The save of 17:51 holds 100 / 0 / 0 (you, Paul Magic, Entourage Bank) for the next load, the save of 18:58 holds <b>75 / 25 / 0</b>. The split in force is still 100 / 0 / 0. The new one starts with the next /reload. No note on the desk or in the changelog mentions it.</li><li>FlipMail&#x27;s flip greens setting is still <code>keep</code> (both saves). With <code>keep</code> it mails no flip green to anybody.</li><li>FlipPost never posts a piece of the Paul Magic subgroup, and the subgroup is unticked in TSM&#x27;s posting list (CHANGELOG, 2026-12-05 14:05 and 2026-12-06). So from the next /reload the pieces on Paul Magic&#x27;s side would be neither posted nor mailed.</li><li>It can be seen already on a small scale. 2 pieces of the old subgroups stayed in the bags through every FlipMail run of 12-19 with a count (&quot;held&quot;), while the pieces kept for posting went from 63 to 52 and from 74 to 61.</li></ul>
+<h4>How much</h4>
+<p>By the bridge&#x27;s own rule (base item id % 100, <code>ah_mail_split.bucket_sides((75, 25, 0))</code>):</p>
+<table><thead><tr><th></th><th>All suffix greens</th><th>On Paul Magic&#x27;s side</th></tr></thead><tbody><tr><td>Bought in the last 7 days of buying</td><td>5,125 for 4,976g</td><td>1,172 (23%) for 1,085g</td></tr><tr><td>Bought in the last 14 days of buying</td><td>12,472 for 13,199g</td><td>2,900 (23%) for 2,927g</td></tr><tr><td>Held now</td><td>1,461 for 1,759g</td><td>371 for 426g</td></tr></tbody></table>
+<p>Held pieces that are up stay up, but when one comes back unsold it goes to Paul Magic&#x27;s side too.</p>
+<h4>What the owner has to do</h4>
+<p><code>/flipmail greens split</code> in game, then FlipMail mails Paul Magic&#x27;s side to Paul Magic. Or <code>/flipprice split 100 0 0</code> before the /reload to keep everything.</p>
+<h4>What the morning review does with it today</h4>
+<ol><li>It says only &quot;Its mail split: done&quot;. Nothing about the new shares, and nothing about the setting that does not fit.</li><li>It counts Paul Magic as fed by the split already (<code>split_receivers()</code> takes the shares for the next load too). So Paul Magic&#x27;s last mail, 12-16 18:27, ends the weekly table, section 2 and the tables that follow purchases. Run at 20:33 on 12-19 it left out 2,080 suffix green sales the ledger already has, and the newest buy day it could follow for 48 hours was 12-13.</li></ol>
+<h4>What to add (report only, risk low)</h4>
+<ol><li>A guildmate counts as fed only by the split in force, and only while FlipMail mails (its setting is <code>split</code> or <code>mail</code>).</li><li>The price bridge line names the split in force, the one waiting for the next load, and says &quot;To look at&quot; when a guildmate has a share while FlipMail keeps every green, with the number and cost of the purchases of the last 7 days on that side.</li></ol></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">19 Dec 20:35</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">19 Dec 20:35</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small">claimed</span></span></li></ul>
+<div class="pager"><a href="190.html">‹ Proposal 190</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 19 Dec 20:46 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1797731180"></script></body></html>
