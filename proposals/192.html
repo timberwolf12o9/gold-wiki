@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 192: Morning review: a guildmate the mail split feeds again holds the tables back only from the load that began it, not from their older last sale – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797732435">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1797732435">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">77</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">17 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">1,559</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 192: Morning review: a guildmate the mail split feeds again holds the tables back only from the load that began it, not from their older last sale</h1>
+<div class="infobox"><div class="ib-t">Proposal 192</div><table>
+<tr><th>Status</th><td><span class="badge b-work">⚒ Being built</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>19 Dec 21:04<br><span class="small muted">by a helper round</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>2</td></tr></table></div><p class="lead">Round 20:59, 2026-12-19.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>The new mail split works, and it would have cut tomorrow&#x27;s review off at 12-16 again</h3>
+<p>Round 20:59, 2026-12-19. Read only, from the game&#x27;s save of 20:57 (script <code>../scratch/look_1219_2059_readback.py</code>).</p>
+<h4>What the save says</h4>
+<ul><li><b>The mail split 75 / 25 / 0 is in force</b> (you, Paul Magic, Entourage Bank). The price bridge first placed the pieces by it at its load of 12-19 18:58:57, seven seconds after the save of 18:58:50. It is the only load since.</li><li>**FlipMail is on <code>split</code> now.** Its run of 20:24 sent 28 pieces in 4 mails. So the warning of round 20:30 is settled: the quarter for Paul Magic is mailed, and the two old pieces that were held in the bags are gone from the count.</li><li><b>The 0.6x buying limit is still not in the game.</b> The newest load (18:58) read the price file of 18:39, the limits came at 19:40. All 340 purchases made from 18:58 to 20:23 ran without them. The next /reload brings them.</li><li><b>The epic watch</b> counted 74 held back lookups today, all 74 because of a key press, over 78 complete scan passes. The read needs an evening with 100 passes or more (todo 2054), so step 2 of proposal 168 is not chosen yet.</li></ul>
+<h4>What it does to the morning review</h4>
+<p>Proposal 191 stopped a split that nobody is served by from holding the tables back. Now the split does serve Paul Magic, so the rule of proposal 117 holds again: Paul Magic is a poster because the split feeds them, and the tables wait for their mail. Their newest row in the ledger is from 12-16 18:27.</p>
+<p>Run at 21:00 with today&#x27;s code, the weekly table, section 2 and every table that follows purchases end at 12-16 18:27:</p>
+<table><thead><tr><th></th><th>Today&#x27;s code</th></tr></thead><tbody><tr><td>The tables end at</td><td>12-16 18:27</td></tr><tr><td>Newest buy day followed for 48 hours</td><td>12-13</td></tr><tr><td>Suffix green sales the ledger has but section 2 leaves out</td><td>2,103</td></tr></tbody></table>
+<p>That wait protects nothing. From 12-09 21:15 to 12-19 18:58 the split sent Paul Magic nothing, so no piece bought in those days can be hidden in their mail. Pieces of the stretch before (up to 12-09 21:15) reached 120 hours by 12-15, before Paul Magic&#x27;s newest row.</p>
+<h4>What to add (report only, risk low)</h4>
+<ol><li>The row for 75 / 25 / 0 from 12-19 18:58:57 in <code>SPLIT_LOADS</code> (todo 2150).</li><li>A guildmate who is a poster only because the split feeds them holds the tables back from the load that began feeding them again, not from an older sale. Only when their newest row lies past every age the tables follow for the stretch before. Otherwise as today.</li><li>The small leftovers of proposal 191&#x27;s review.</li></ol></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">19 Dec 21:04</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">19 Dec 21:04</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small">claimed</span></span></li></ul>
+<div class="pager"><a href="191.html">‹ Proposal 191</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 19 Dec 21:07 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1797732435"></script></body></html>
