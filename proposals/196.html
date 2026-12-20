@@ -1,22 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Proposal 196: Flip Finder&#x27;s buying limit learned from what our own purchases really made, in place of the hand set 0.6x (188) and half of the honest value … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797795627">
+<title>Proposal 196: Flip Finder&#x27;s buying limit learned from what our own purchases really made, in place of the hand set 0.6x (188) and half of the honest value … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797799219">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
-</head><body data-root="../" data-built="1797795627">
+</head><body data-root="../" data-built="1797799219">
 <header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
 <a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
 <div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
 <div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">81</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">18 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">1,899</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 196: Flip Finder&#x27;s buying limit learned from what our own purchases really made, in place of the hand set 0.6x (188) and half of the honest value …</h1>
 <div class="infobox"><div class="ib-t">Proposal 196</div><table>
-<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Status</th><td><span class="badge b-work">⚒ Being built</span></td></tr>
 <tr><th>Area</th><td>Buying</td></tr>
 <tr><th>Who decides</th><td>Trial by rule, or the owner</td></tr>
 <tr><th>Proposed</th><td>20 Dec 11:13<br><span class="small muted">by a research session</span></td></tr>
 
 
 
-<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Research session, 2026-12-20 late morning.</p><div class="clear"></div>
+<tr><th>Steps</th><td>2</td></tr></table></div><p class="lead">Research session, 2026-12-20 late morning.</p><div class="clear"></div>
 
 
 <h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Flip Finder&#x27;s buying limit learned from what our own purchases really made, in place of 0.6x and half of the honest value</h3>
@@ -36,8 +36,8 @@
 <ul><li>It is a replay of what happened, not a test. A refused piece frees its name and gold for another one, which nobody can see here.</li><li>It buys about 9% more pieces than today&#x27;s limits, and those extra pieces make only 0.33g each. If the owner would rather list less, the rule &quot;refuse what either refuses&quot; makes more than today with 2% fewer pieces (+1.8%, about 20g a day). That choice is the owner&#x27;s.</li><li>The owner chose 0.6x on 12-19 because pieces over it made nothing together. That stays true. The learned limit picks the part of them that did make gold.</li><li>The limits of 188 and 190 were not yet loaded by the game at its last save (12-19 20:57), so nobody has seen them work.</li></ul>
 <h4>For the builder</h4>
 <ul><li>Inputs and settings are in <code>FEATS</code> and <code>fit()</code> of <code>look_1220f_learned_buy.py</code>. The fit takes a few seconds on one thread. The hourly export has the sales and the estimate in hand already, the rivals up come from the newest snapshot.</li><li>Train on purchases at least 4 days old, results from <code>ah_ledger.load_ledger</code>. Find each limit by trying prices up to the estimate&#x27;s own bar.</li><li>Replay the limits the code writes (not this script&#x27;s yes or no per piece) on the purchases since 12-17 as well, which this study has not read.</li><li>Say in the morning review which limit was loaded, as proposal 189 does for 188.</li></ul></div></details>
-<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">20 Dec 11:13</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">20 Dec 11:13</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">20 Dec 15:16</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small">claimed</span></span></li></ul>
 <div class="pager"><a href="195.html">‹ Proposal 195</a><a href="../proposals.html">All proposals</a><span></span></div>
-</div><footer>Built 20 Dec 14:40 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+</div><footer>Built 20 Dec 15:40 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
 players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
-<script src="../wiki.js?1797795627"></script></body></html>
+<script src="../wiki.js?1797799219"></script></body></html>
