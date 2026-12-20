@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>The paused WoW Lab still copies data (round 04:15, 2026-12-20, read only) – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1797759940">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1797759940">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">79</span></a><a href="../proposals.html">Proposals and tests<span class="n hot">18 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">1,552</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html" class=on>Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../studies.html">Studies</a></div><h1>The paused WoW Lab still copies data (round 04:15, 2026-12-20, read only)</h1><p class="sub">Study of 20 Dec 2026</p>
+<div class="md"><h3>The paused WoW Lab still copies data (round 04:15, 2026-12-20, read only)</h3>
+<p>The lab was paused on 12-19 at the owner&#x27;s word (between 11:17 and 11:25). No research session starts any more, but its background process (<code>lab.py run</code>, started by the scheduled task &quot;WoW Lab&quot;) goes on working.</p>
+<h4>What was measured</h4>
+<p>Source: <code>data/bg_load.log</code>, one sample about every 10 seconds with the busiest programs and their disk traffic (read plus written). Check of the method: the samples of the process that runs now add up to 129 GB at 04:16, and Windows&#x27; own counter for it said 65.7 GB read and 65.7 GB written at that moment.</p>
+<table><thead><tr><th>Copy after the pause</th><th>Read plus written</th><th>Written (half)</th><th>PC at the time</th></tr></thead><tbody><tr><td>12-19 16:07 to 16:10</td><td>90 GB</td><td>about 45 GB</td><td>nobody at it</td></tr><tr><td>12-19 22:10 to 22:14</td><td>93 GB</td><td>about 46 GB</td><td>nobody at it</td></tr><tr><td>12-20 04:15 to 04:18</td><td>46 GB</td><td>about 23 GB</td><td>games running</td></tr></tbody></table>
+<ul><li>Together about 114 GB written in 17 hours, one copy about every 6 hours.</li><li>While it copies, the process takes about half a processor core.</li><li>The sizes fit 6, 6 and 3 copies of the auction database (<code>data/ah_api.db</code>, 7.6 GB). That is a guess from the sizes. The lab&#x27;s program was not read, because a round has no access to that folder.</li><li>Every 20 minutes it also copies the live code into the lab (&quot;Live code copied&quot; in <code>lab.py status</code>). That is small.</li><li>Before the pause it was much more: 1,209 GB read plus written on 12-18.</li></ul>
+<h4>What it costs</h4>
+<p>Little, but it buys nothing. The drive is a 4 TB SSD with 1.8 TB free, so it is in no danger. Not measured: whether a game stutters while a copy runs.</p>
+<h4>What would stop it</h4>
+<p>Not done by the round: the lab and scheduled tasks are the owner&#x27;s to change. An interactive session can</p>
+<ol><li>look in <code>lab.py</code> at what else the process does while it is paused (its board, the approvals), then</li><li>either stop the copies while the lab is paused (run <code>tests/stage_test.py</code> before any restart), or end the process and disable the task &quot;WoW Lab&quot;. Ending the process alone does not last: the task starts it again at every logon.</li></ol>
+<p>Back on later: enable the task, then <code>lab.py resume</code>.</p>
+<h4>Scripts</h4>
+<ul><li><code>research/daily_review/scratch/look_1220_0415_disk_by_program.py</code>: disk traffic per program and day, and each copy of the lab.</li><li><code>research/daily_review/scratch/look_1220_0415_lab_load.py</code>: the lab hour by hour.</li></ul>
+<p><code>bg_load.log</code> keeps about two days, so the numbers of 12-18 cannot be read again later.</p></div>
+</div><footer>Built 20 Dec 04:45 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1797759940"></script></body></html>
