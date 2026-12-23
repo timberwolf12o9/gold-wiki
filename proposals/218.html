@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 218: Price run keeps a copy of every run&#x27;s multipliers (six columns of prices.parquet, about 0.3 MB a run) in data/pm/price_snaps, so the choice test … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1798064572">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1798064572">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">82</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">23 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,053</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 218: Price run keeps a copy of every run&#x27;s multipliers (six columns of prices.parquet, about 0.3 MB a run) in data/pm/price_snaps, so the choice test …</h1>
+<div class="infobox"><div class="ib-t">Proposal 218</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Research</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>23 Dec 16:42<br><span class="small muted">by a research session</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Research session 2026-12-23 late afternoon.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Proposal: the price run keeps a copy of every run&#x27;s multipliers (record only)</h3>
+<p>Research session 2026-12-23 late afternoon. Study: STUDIES.md, &quot;Studies, 2026-12-23 late afternoon&quot;. Script and output: research/pricing_model/scratch/look_1223c_snap_gaps.py, look_1223c.out, look_1223c_ctx_mult.out.</p>
+<h4>What to change</h4>
+<p>At the end of every price run (pricing/optimize.run, called by the hourly and by the full run), write a copy of six columns of the new prices.parquet (item_id, bonus, est, mult, mult_fast, m_star) and the time the prices were written to data/pm/price_snaps/&lt;YYYYmmdd_HHMMSS&gt;.parquet, in the same format research/pricing_model/scratch/snap_prices.py writes today. About 0.27 MB a run and about 14 runs a day, so about 4 MB a day and 1.4 GB a year. It changes no price, no share and nothing the game reads. A failure to write the copy must never stop the price run. The research readers (look_1217e_choice_count.py and the choice test of 12-12) then read that folder, or the copies go to the folder they read now (data/pm/scratch/price_snaps).</p>
+<h4>Why, with numbers</h4>
+<ul><li>The choice test written down on 2026-12-12 (does the price run&#x27;s own choice per piece earn gold, the one reading that could give the model arm more of the pieces) takes z, the multiplier at the posting, from the newest KEPT copy at or before the posting, and leaves a piece out when that copy is more than 8 hours older. The price run keeps no history. The only copies are the ones research sessions take by hand at their start.</li><li>From 12-21 19:48 to 12-23 16:14 no session took one (8 sessions in a row). From 12-12 10:37 to 12-23 16:14:</li><li style="margin-left:16px">63 of 270 hours (23%) had no copy within 8 hours, 59% of 12-21, 84% of 12-22 and all of 12-23 up to 16:14.</li><li style="margin-left:16px">Of the test&#x27;s own pieces in the owner&#x27;s ledger so far (first postings ever in control and the flat arms, posted 12-12 10:37 to his horizon 12-22 19:28) 91 of 1,664 (5.5%) are lost, 60 of them on 12-16 and 30 of 30 on 12-22. Of every control and flat arm start 394 of 4,783 (8.2%).</li><li style="margin-left:16px">Every posting of 12-22 03:48 to 12-23 16:14 is lost for good, about a day and a half of pieces at the 178 a posting day of look_1217e. The test was due about 12-26 by the count of 12-19, it is now due about 12-31 of ledger time, and later still once the lost days are counted.</li><li>Even inside the 8 hours the copy is often not the price that was posted: between two kept copies the multiplier in use moved by more than a quarter of a grid step on 9.5% of pieces after about an hour, 28% after 1.5 to 8 hours and 36% after 8 to 24 hours. A copy of every run makes z right to the hour instead of up to 8 hours old, so the test reads the choice it was posted with.</li><li>155 price runs happened from 12-12 10:37 to 12-23 16:14 and 40 copies were kept.</li></ul>
+<h4>Risk</h4>
+<p>Low. A file written beside prices.parquet. Nothing reads it but research scripts. The one cost is disk space (about 4 MB a day).</p>
+<h4>What it can not do</h4>
+<p>Bring back the runs of 12-21 19:48 to 12-23 16:14. Those pieces stay out of the choice test.</p>
+<h4>Until it is built</h4>
+<p>Research sessions run <code>.venv-pm/Scripts/python.exe research/pricing_model/scratch/snap_prices.py</code> at their start, as IDEAS.md asks since 12-12. The note now stands at the top of IDEAS.md, where every session reads first.</p></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">23 Dec 16:42</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="217.html">‹ Proposal 217</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 23 Dec 17:22 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1798064572"></script></body></html>
