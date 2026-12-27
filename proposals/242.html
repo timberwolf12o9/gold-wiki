@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 242: Morning review memory line: name the largest programs holding promised memory outside the full price run (today two game clients 18.9 GB, one idle … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1798370766">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1798370766">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">82</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">24 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">1,587</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 242: Morning review memory line: name the largest programs holding promised memory outside the full price run (today two game clients 18.9 GB, one idle …</h1>
+<div class="infobox"><div class="ib-t">Proposal 242</div><table>
+<tr><th>Status</th><td><span class="badge b-work">… Queued</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>27 Dec 06:20<br><span class="small muted">by data-review</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>1</td></tr></table></div><p class="lead">Daily data review, 2026-12-27 06:15.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><h3>Morning review memory line: name what holds the memory outside the price run</h3>
+<p>Daily data review, 2026-12-27 06:15. Risk low, area report. Read only: nothing that buys, posts, prices, mails or writes the ledger reads the morning review&#x27;s text.</p>
+<h4>What the line says today</h4>
+<p>The Data health line on the PC&#x27;s memory ceiling (proposals 171 and 216) in <code>out/2026-12-27.md</code> (copy <code>data/daily_review/out/2026-12-27-0615.md</code>):</p>
+<p>&gt; 119 GB now, at most 210 GB since the PC started 12-19 17:51. Of that, the full price run running since 12-27 05:40 &gt; holds 40 GB (at most 74 GB so far in this run) and everything else (other programs and Windows itself) 79 GB. &gt; The ceiling is 224 GB ... WARNING: it came to 94% of the ceiling, and the full price run needs more every day.</p>
+<p>The same line on the mornings before (saved copies in <code>data/daily_review/out/</code>):</p>
+<table><thead><tr><th>Morning</th><th>Promised now</th><th>Most since the PC started</th><th>Everything else (not the full run)</th></tr></thead><tbody><tr><td>12-23</td><td>134 GB</td><td>165 GB</td><td>(no full run running)</td></tr><tr><td>12-24</td><td>179 GB</td><td>204 GB</td><td>67 GB</td></tr><tr><td>12-25</td><td>65 GB</td><td>204 GB (warning, 91%)</td><td>(no full run running)</td></tr><tr><td>12-26</td><td>130 GB</td><td>204 GB (warning, 91%)</td><td>65 GB</td></tr><tr><td>12-27</td><td>119 GB</td><td>210 GB (warning, 94%)</td><td>79 GB</td></tr></tbody></table>
+<p>So in one day the peak rose 6 GB and &quot;everything else&quot; 14 GB, and the line cannot say what that is. The review had to find out by hand.</p>
+<h4>What it was (read by hand at 06:18, <code>scratch/look_1227_memory.py</code>, output beside it)</h4>
+<p>Private (promised) memory by process, largest first:</p>
+<table><thead><tr><th>Program</th><th>Private</th><th>In memory</th><th>Started</th></tr></thead><tbody><tr><td>the full price run (pricing.nightly)</td><td>40.4 GB</td><td>11.0 GB</td><td>12-27 05:40</td></tr><tr><td>Wow.exe (game client)</td><td>10.6 GB</td><td>6.8 GB</td><td>12-26 23:05</td></tr><tr><td>Wow.exe (a second game client)</td><td>8.3 GB</td><td>0.3 GB</td><td>12-25 13:59</td></tr><tr><td>claude-voice listener (pythonw)</td><td>4.1 GB</td><td>0.1 GB</td><td>12-19 18:09</td></tr><tr><td>the collector (ah_api.py collect)</td><td>3.3 GB</td><td>2.6 GB</td><td>12-27 06:17</td></tr><tr><td>Slay the Spire 2</td><td>2.6 GB</td><td>1.9 GB</td><td>12-27 01:31</td></tr></tbody></table>
+<p>By program: Wow.exe 2 processes 18.9 GB, node.exe 68 processes 7.0 GB, chrome.exe 5.5 GB, claude.exe 5.1 GB.</p>
+<ul><li>Two game clients are open. The one started 12-25 13:59 is the one that saved the game files at 12-25 18:24. It holds 8.3 GB of promised memory with only 0.3 GB of it in use: it sits idle. A second client was started 12-26 23:05.</li><li>The growth since 12-26 is about the new client (10.6 GB) and another game (2.6 GB): 13.2 GB of the 14 GB.</li><li>Closing the idle client of 12-25 would give back 8.3 GB of room, 4% of the ceiling. Only the owner can do that (sessions never touch his programs).</li></ul>
+<h4>Why it matters</h4>
+<ul><li>On 12-17 the full price run died after 5.8 hours in its final fit (&quot;bad allocation&quot;) when the peak reached the ceiling, 223.7 GB (proposal 171). The full run&#x27;s own peak grows with its training rows, about 4 million a day.</li><li>Today: a run peak of about 130 GB plus 79 GB for everything else is about 210 GB, 14 GB under the ceiling. What everything else holds is the part that can be freed at once by closing a program, so the line should say what it is.</li><li>The fixes for the run&#x27;s own growth wait for the owner: proposal 178 (train on the newest 21 days) and a larger page file (<code>evidence/P171/summary.md</code>, a Windows setting only the owner can change).</li></ul>
+<h4>The change</h4>
+<p>The memory line, while it warns (90% or more) or while everything else holds more than about 60 GB, names the three to five largest other programs by promised (private) memory, summed by program name, with how much of it is in use. A process that has run over 12 hours and has under a tenth of its promised memory in use can be marked as idle (&quot;closing it frees about X GB&quot;). Names only, no command lines.</p>
+<p>Notes for the builder: <code>.venv-pm</code> has no psutil (the system Python has 7.0.0). <code>full_run_memory()</code> in <code>research/daily_review/review_data.py</code> already reads one process&#x27;s counters through ctypes (<code>GetProcessMemoryInfo</code>, <code>PrivateUsage</code>), so <code>EnumProcesses</code> plus the same call covers every process without a new package. Processes it may not open (access denied) are skipped and counted.</p>
+<h4>Effect in gold</h4>
+<p>None directly. It lets the review and the owner see in time what to close before a full run is refused memory, as on 12-17 (5.8 hours of run lost and no fresh model prices while it ran).</p>
+<h4>What could go wrong</h4>
+<ul><li>Reading every process takes a moment (715 processes at 06:20). Keep it to the line&#x27;s time budget and skip what cannot be opened.</li><li>A process&#x27;s private memory is not all of what Windows promised (kernel pools, page tables and shared memory are not in it, about 12 GB today), so the named programs will not add up to &quot;everything else&quot;. Say so in the line.</li><li>The line names the owner&#x27;s own programs in a local report only. Nothing leaves the PC.</li></ul></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">27 Dec 06:20</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li></ul>
+<div class="pager"><a href="241.html">‹ Proposal 241</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 27 Dec 06:26 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1798370766"></script></body></html>
