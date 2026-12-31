@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Proposal 274: Morning review: count the new listings of section 4 (Market prices) in one SQL query instead of row by row, same numbers about 15 s faster, so the … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1798730892">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
+</head><body data-root="../" data-built="1798730892">
+<header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
+<a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
+<div class="fresh" title=""><span class="dot"></span><span class="txt"></span></div></header>
+<div class="wrap"><nav class="side"><h4>Start here</h4><a href="../index.html">Main page</a><a href="../guide.html">How it works</a><a href="../journey.html">The journey</a><a href="../glossary.html">Glossary</a><h4>Right now</h4><a href="../issues.html">Status and issues<span class="n hot">91</span></a><a href="../proposals.html" class=on>Proposals and tests<span class="n hot">29 waiting</span></a><h4>The numbers</h4><a href="../bought.html">What happened to purchases</a><a href="../performance.html">Performance</a><a href="../sales.html">Sales by player</a><a href="../networth.html">Net worth and gold</a><a href="../stock.html">Stock<span class="n">2,363</span></a><a href="../other.html">Other trades</a><h4>History</h4><a href="../changes.html">Change log</a><a href="../days.html">Day by day</a><a href="../studies.html">Studies</a></nav><main><div class="page"><div class="crumbs"><a href="../index.html">Main page</a> › <a href="../proposals.html">Proposals and tests</a></div><h1>Proposal 274: Morning review: count the new listings of section 4 (Market prices) in one SQL query instead of row by row, same numbers about 15 s faster, so the …</h1>
+<div class="infobox"><div class="ib-t">Proposal 274</div><table>
+<tr><th>Status</th><td><span class="badge b-work">⚒ Being built</span></td></tr>
+<tr><th>Area</th><td>Reports</td></tr>
+<tr><th>Who decides</th><td>Can switch on after an independent review (reports only)</td></tr>
+<tr><th>Proposed</th><td>31 Dec 10:15<br><span class="small muted">by a helper round</span></td></tr>
+
+
+
+<tr><th>Steps</th><td>2</td></tr></table></div><p class="lead">The morning review of 12-31 06:15 lost its relist block&#x27;s trace (&#x27;TimeoutError: the trace was not done within 1 s&#x27;): the block waits for the trace only to 100 s after the review started, and the parts before it had used 99 s.</p><div class="clear"></div>
+
+
+<h2 id="detail">The full reasoning</h2><details class="sec" open id="why"><summary>Why it was proposed</summary><div class="md"><p>The morning review of 12-31 06:15 lost its relist block&#x27;s trace (&#x27;TimeoutError: the trace was not done within 1 s&#x27;): the block waits for the trace only to 100 s after the review started, and the parts before it had used 99 s. Timed at 10:11 today (full price run scoring beside): report() 105.3 s, market() 71.6 s of it, the relist block reached at 94.2 s, the trace done at 77.3 s. Inside market() the new listings are counted row by row (7,700,521 rows, a Python call per row, 21.3 s); the same counts from one GROUP BY query took 6.4 s, the same numbers. The review&#x27;s run grew from about 75 s (12-11) to 150 s or more (12-30).</p></div></details>
+<h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">31 Dec 10:15</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">31 Dec 10:15</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small"></span></span></li></ul>
+<div class="pager"><a href="273.html">‹ Proposal 273</a><a href="../proposals.html">All proposals</a><span></span></div>
+</div><footer>Built 31 Dec 10:28 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
+<script src="../wiki.js?1798730892"></script></body></html>
