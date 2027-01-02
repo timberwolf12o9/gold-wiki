@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Proposal 289: Morning review: a Data health line reads the price addon&#x27;s failed-price notes (FlipPriceBridgeLoads.posted, price bridge 0.5.1) every day: posts … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1798871292">
+<title>Proposal 289: Morning review: a Data health line reads the price addon&#x27;s failed-price notes (FlipPriceBridgeLoads.posted, price bridge 0.5.1) every day: posts … – Gold Wiki</title><link rel="stylesheet" href="../wiki.css?1798874798">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e0a526' stroke='%23a8730c'/%3E%3C/svg%3E">
-</head><body data-root="../" data-built="1798871292">
+</head><body data-root="../" data-built="1798874798">
 <header class="top"><button class="menu-btn" aria-label="Menu">☰</button>
 <a class="brand" href="../index.html"><span class="coin"></span>Gold Wiki<small>WoW Forever auction house</small></a>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Search the wiki: items, proposals, changes, terms ( / )" aria-label="Search"><div class="results"></div></div>
@@ -49,6 +49,6 @@
 <p>Nits: say when FlipPost&#x27;s log or the addon&#x27;s mail take log (2,000 takes, today 01:29 to 18:51) starts after the window start; dedupe expired mails with the addon&#x27;s own +-5 s rule (countNow: 61 against 64 on today&#x27;s save).</p></div></details><details class="sec" id="tests"><summary>Tests</summary><div class="md"><p>tests/test_review_failcap_notes.py 14 passed; all tests/test_review_*.py 1,715 passed, 8 skipped (on the branch)</p></div></details>
 <h2 id="steps">Every step</h2><ul class="feed"><li><span class="when">1 Jan 22:07</span><span class="what"><span class="badge b-work">… Queued</span> <span class="small">proposed</span></span></li><li><span class="when">1 Jan 22:07</span><span class="what"><span class="badge b-work">⚒ Being built</span> <span class="small"></span></span></li><li><span class="when">1 Jan 22:25</span><span class="what"><span class="badge b-no">✕ Rejected after testing</span> <span class="small">Review NO twice (round 1: false alarm from pieces without a suffix, fixed; round 2: with 24 h listings the notes picked by post time never end inside the 24 h window, so ended, marked and the mail lag always read 0 beside the day before&#x27;s expired mails). Not merged; code and 14 tests kept on branch claude/auto-20270101-2203 (400886f0) for a smaller proposal: pick ended, marked and lag by the listing&#x27;s end, count expired mails by their end x, test with 24 h posts of the day before. The alarm part (FlipPost posted 3+ with a suffix, none noted) was found right.</span></span></li></ul>
 <div class="pager"><a href="288.html">‹ Proposal 288</a><a href="../proposals.html">All proposals</a><span></span></div>
-</div><footer>Built 2 Jan 01:28 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
+</div><footer>Built 2 Jan 02:26 from the live data on the owner's PC; rebuilt every hour. All gold figures are from the
 players' own TSM records. Questions or something looks wrong? Tell Salphir in game.</footer></main></div>
-<script src="../wiki.js?1798871292"></script></body></html>
+<script src="../wiki.js?1798874798"></script></body></html>
